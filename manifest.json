@@ -1,7 +1,7 @@
 {
   "name": "PlusOne",
   "short_name": "PlusOne",
-  "start_url": "./PlusOne.dc.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#E60026",

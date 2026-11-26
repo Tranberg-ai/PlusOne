@@ -22,6 +22,19 @@
 <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-750x1334.png">
 <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1242x2208.png">
 <link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-640x1136.png">
+<script>
+(function () {
+  var hiddenAt = 0, skipUntil = 0;
+  function fresh() { try { var u = new URL(location.href); u.searchParams.set('t', Date.now()); location.replace(u.toString()); } catch (e) { location.reload(); } }
+  document.addEventListener('click', function (e) { if (e.target && e.target.type === 'file') skipUntil = Date.now() + 120000; }, true);
+  document.addEventListener('change', function (e) { if (e.target && e.target.type === 'file') skipUntil = Date.now() + 3000; }, true);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (hiddenAt && Date.now() - hiddenAt > 1500 && Date.now() > skipUntil) fresh();
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) fresh(); });
+})();
+</script>
 <script src="./support.js"></script>
 </head>
 <body>
