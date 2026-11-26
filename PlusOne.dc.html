@@ -67,6 +67,7 @@ a{color:#fff}a:hover{color:#F3D0D7}
 @keyframes po-float-bar{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes po-shim{0%{background-position:120% 0}100%{background-position:-120% 0}}
 .po-shimmer{background:linear-gradient(100deg,rgba(255,255,255,.55) 30%,#fff 50%,rgba(255,255,255,.55) 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:po-shim 2.6s linear infinite}
+@keyframes po-fade{from{opacity:0}to{opacity:1}}
 @keyframes po-pump{0%,100%{transform:scale(1)}15%{transform:scale(1.1)}30%{transform:scale(.98)}45%{transform:scale(1.05)}60%{transform:scale(1)}}
 @keyframes po-in{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
 </style>
@@ -161,7 +162,7 @@ a{color:#fff}a:hover{color:#F3D0D7}
         <sc-if value="{{ hasTess }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="Tess" style="{{ tessStyle }}"></div></sc-if>
       </div>
         <h1 style="margin:0;font-size:34px;font-weight:700;line-height:1">Tess</h1>
-        <div style="display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#fff;color:#4F3A3E;font-size:14px;font-weight:500"><span style="position:relative;display:inline-flex;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" style="flex:none;display:block"><path stroke="#DDD0D2" stroke-width="1.2" stroke-linejoin="round" d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" fill="#E9DFE0"></path></svg><span style="position:absolute;left:0;top:0;bottom:0;width:81%;overflow:hidden"><svg width="24" height="24" viewBox="0 0 24 24" style="flex:none;display:block"><path stroke="#F5B301" stroke-width="1.2" stroke-linejoin="round" d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" fill="#F5B301"></path></svg></span></span><strong style="font-weight:700">4.7</strong> average rating</div>
+        <div style="display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#fff;color:#4F3A3E;font-size:14px;font-weight:500"><span style="position:relative;display:inline-flex;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" style="flex:none;display:block;overflow:visible"><defs><linearGradient id="poPillG" x1="0.1" y1="0.05" x2="0.8" y2="0.85"><stop offset="0" stop-color="#FFF3CF"></stop><stop offset=".35" stop-color="#F2C860"></stop><stop offset=".6" stop-color="#E2A92A"></stop><stop offset="1" stop-color="#D99A1A"></stop></linearGradient><linearGradient id="poPillH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.85)"></stop><stop offset="1" stop-color="rgba(255,255,255,.1)"></stop></linearGradient><clipPath id="poPillClip"><path d="M12.00 1.40 L14.76 9.20 L23.03 9.42 L16.47 14.45 L18.82 22.38 L12.00 17.70 L5.18 22.38 L7.53 14.45 L0.97 9.42 L9.24 9.20Z"></path></clipPath></defs><path d="M12.00 1.40 L14.76 9.20 L23.03 9.42 L16.47 14.45 L18.82 22.38 L12.00 17.70 L5.18 22.38 L7.53 14.45 L0.97 9.42 L9.24 9.20Z" fill="#F1E9EA" stroke="#D9CBCD" stroke-width=".7"></path></svg><span style="position:absolute;left:0;top:-2px;bottom:-2px;width:86%;overflow:hidden;padding-top:2px"><svg width="24" height="24" viewBox="0 0 24 24" style="flex:none;display:block;overflow:visible;filter:drop-shadow(0 1.5px 2px rgba(110,40,0,.3))"><path d="M12.00 1.40 L14.76 9.20 L23.03 9.42 L16.47 14.45 L18.82 22.38 L12.00 17.70 L5.18 22.38 L7.53 14.45 L0.97 9.42 L9.24 9.20Z" fill="url(#poPillG)"></path><g clip-path="url(#poPillClip)" opacity=".55"><path d="M0 0 L 24 0 L 24 9.4 C 17 10.2, 12.5 12.6, 9.2 17.8 L 0 17.8 Z" fill="url(#poPillH)"></path></g><path d="M12.00 1.40 L14.76 9.20 L23.03 9.42 L16.47 14.45 L18.82 22.38 L12.00 17.70 L5.18 22.38 L7.53 14.45 L0.97 9.42 L9.24 9.20Z" fill="none" stroke="#B98010" stroke-width=".7"></path></svg></span></span><strong style="font-weight:700">4.7</strong> average rating</div>
       </div>
     </div>
   </sc-if>
@@ -248,7 +249,6 @@ a{color:#fff}a:hover{color:#F3D0D7}
   <div style="{{ topPadStyle }}"></div>
   <div style="margin-top:38px;height:24px;display:flex;align-items:center;gap:7px;font-size:17px;font-weight:600;letter-spacing:-.01em">
     <svg width="14" height="18" viewBox="0 0 14 18" style="flex:none"><path d="M3 7.5V5a4 4 0 0 1 8 0v2.5" fill="none" stroke="#fff" stroke-width="2.2"></path><rect x="0" y="7.5" width="14" height="10.5" rx="2.6" fill="#fff"></rect></svg>
-    <span class="po-shimmer">Skub op for at låse op</span>
   </div>
   <div style="{{ lockDateStyle }}">{{ lockDate }}</div>
   <div style="{{ lockClockStyle }}">{{ lockTime }}</div>
@@ -278,15 +278,33 @@ a{color:#fff}a:hover{color:#F3D0D7}
     <div style="width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(120,10,30,.22);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E60026" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></div>
   </div>
   <div style="{{ rateBodyStyle }}">
-    <div style="background:#E60026;border:5px solid #fff;border-radius:24px;box-shadow:0 18px 40px rgba(140,20,40,.18);width:100%;box-sizing:border-box;padding:26px 20px 22px;display:flex;flex-direction:column;align-items:center;gap:14px">
-      <div style="position:relative;width:132px;height:132px;border-radius:50%;border:3px solid #fff;box-shadow:0 12px 30px rgba(120,10,30,.25);background:rgba(255,255,255,.25);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none">
-        <span style="font-size:50px;font-weight:600;color:#fff">T</span>
+    <div style="background:#E60026;border:5px solid #fff;border-radius:24px;box-shadow:0 18px 40px rgba(140,20,40,.18);width:100%;box-sizing:border-box;padding:16px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div style="position:relative;width:clamp(70px,calc(100vh - 600px),185px);aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 12px 30px rgba(120,10,30,.25);background:rgba(255,255,255,.25);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none">
+        <span style="font-size:64px;font-weight:600;color:#fff">T</span>
         <sc-if value="{{ hasTess }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="Tess" style="{{ tessStyle }}"></div></sc-if>
       </div>
-      <h1 style="margin:0;font-size:36px;font-weight:700;line-height:1">Tess</h1>
-      <div style="display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#fff;color:#4F3A3E;font-size:14px;font-weight:500"><span style="position:relative;display:inline-flex;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" style="flex:none;display:block"><path stroke="#DDD0D2" stroke-width="1.2" stroke-linejoin="round" d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" fill="#E9DFE0"></path></svg><span style="position:absolute;left:0;top:0;bottom:0;width:81%;overflow:hidden"><svg width="24" height="24" viewBox="0 0 24 24" style="flex:none;display:block"><path stroke="#F5B301" stroke-width="1.2" stroke-linejoin="round" d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" fill="#F5B301"></path></svg></span></span><strong style="font-weight:700">4.7</strong> average rating</div>
-      <div style="width:100%;height:1px;background:rgba(255,255,255,.35);margin:4px 0"></div>
-      <p style="margin:0;max-width:300px;text-align:center;font-size:19px;font-weight:600;line-height:1.35;text-wrap:balance">Your session is now finished - how would you rate your experience?</p>
+      <h1 style="margin:0;font-size:32px;font-weight:700;line-height:1">Tess</h1>
+      <div style="display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#fff;color:#4F3A3E;font-size:14px;font-weight:500"><span style="position:relative;display:inline-flex;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" style="flex:none;display:block;overflow:visible"><defs><linearGradient id="poPillG" x1="0.1" y1="0.05" x2="0.8" y2="0.85"><stop offset="0" stop-color="#FFF3CF"></stop><stop offset=".35" stop-color="#F2C860"></stop><stop offset=".6" stop-color="#E2A92A"></stop><stop offset="1" stop-color="#D99A1A"></stop></linearGradient><linearGradient id="poPillH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.85)"></stop><stop offset="1" stop-color="rgba(255,255,255,.1)"></stop></linearGradient><clipPath id="poPillClip"><path d="M12.00 1.40 L14.76 9.20 L23.03 9.42 L16.47 14.45 L18.82 22.38 L12.00 17.70 L5.18 22.38 L7.53 14.45 L0.97 9.42 L9.24 9.20Z"></path></clipPath></defs><path d="M12.00 1.40 L14.76 9.20 L23.03 9.42 L16.47 14.45 L18.82 22.38 L12.00 17.70 L5.18 22.38 L7.53 14.45 L0.97 9.42 L9.24 9.20Z" fill="#F1E9EA" stroke="#D9CBCD" stroke-width=".7"></path></svg><span style="position:absolute;left:0;top:-2px;bottom:-2px;width:86%;overflow:hidden;padding-top:2px"><svg width="24" height="24" viewBox="0 0 24 24" style="flex:none;display:block;overflow:visible;filter:drop-shadow(0 1.5px 2px rgba(110,40,0,.3))"><path d="M12.00 1.40 L14.76 9.20 L23.03 9.42 L16.47 14.45 L18.82 22.38 L12.00 17.70 L5.18 22.38 L7.53 14.45 L0.97 9.42 L9.24 9.20Z" fill="url(#poPillG)"></path><g clip-path="url(#poPillClip)" opacity=".55"><path d="M0 0 L 24 0 L 24 9.4 C 17 10.2, 12.5 12.6, 9.2 17.8 L 0 17.8 Z" fill="url(#poPillH)"></path></g><path d="M12.00 1.40 L14.76 9.20 L23.03 9.42 L16.47 14.45 L18.82 22.38 L12.00 17.70 L5.18 22.38 L7.53 14.45 L0.97 9.42 L9.24 9.20Z" fill="none" stroke="#B98010" stroke-width=".7"></path></svg></span></span><strong style="font-weight:700">4.7</strong> average rating</div>
+      <div style="width:100%;height:1px;background:rgba(255,255,255,.35);margin:0"></div>
+      <sc-if value="{{ askStage }}" hint-placeholder-val="{{ true }}">
+      <div style="position:relative;width:100%;min-height:131px;background:#fff;color:#4F3A3E;border-radius:22px;padding:14px 16px 14px;box-sizing:border-box;box-shadow:0 16px 36px rgba(120,10,30,.25);display:flex;flex-direction:column;gap:10px;animation:po-pop .5s cubic-bezier(.2,.9,.3,1.1) both;transform-origin:50% 0">
+        <div style="text-align:center;font-size:16px;font-weight:500;line-height:1.4">Is Tess the type of person you’d see again?</div>
+        <div style="display:flex;gap:10px">
+          <button onClick="{{ answer }}" style="flex:1;height:48px;border:1.5px solid #4F3A3E;border-radius:999px;font-size:15px;font-weight:600;color:#4F3A3E" style-active="background:#F0EAE3">No</button>
+          <button onClick="{{ answer }}" style="flex:1;height:48px;border-radius:999px;font-size:15px;font-weight:600;color:#fff;background:#E60026" style-active="opacity:.85">Yes</button>
+        </div>
+      </div>
+      </sc-if>
+      <sc-if value="{{ thanksStage }}" hint-placeholder-val="{{ false }}">
+      <div style="position:relative;width:100%;min-height:131px;box-sizing:border-box;justify-content:center;background:#fff;color:#4F3A3E;border-radius:22px;padding:14px 16px;box-shadow:0 16px 36px rgba(120,10,30,.25);display:flex;flex-direction:column;align-items:stretch;gap:12px"><span style="display:flex;align-items:center;justify-content:center;gap:10px;animation:po-fade .35s ease-out both">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#E60026" style="flex:none"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.740-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+        <span style="font-size:16px;font-weight:500;white-space:nowrap">We hope to have you back soon!</span></span>
+        <button onClick="{{ doneThanks }}" style="height:48px;border-radius:999px;font-size:15px;font-weight:600;color:#fff;background:#E60026;animation:po-fade .35s ease-out both" style-active="opacity:.85">Done</button>
+      </div>
+      </sc-if>
+      <sc-if value="{{ rateStage }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;animation:po-in .45s ease-out both">
+      <p style="margin:0;max-width:300px;text-align:center;font-size:17px;font-weight:600;line-height:1.3;text-wrap:balance">Your session is now finished - how would you rate your experience?</p>
       <div style="{{ starBoxStyle }}">
         <sc-for list="{{ stars }}" as="s" hint-placeholder-count="5">
           <button onClick="{{ s.tap }}" aria-label="{{ s.label }}" style="{{ s.style }}">
@@ -294,24 +312,16 @@ a{color:#fff}a:hover{color:#F3D0D7}
           </button>
         </sc-for>
       </div>
+      </div>
+      </sc-if>
     </div>
-    <sc-if value="{{ bubbleAsk }}" hint-placeholder-val="{{ false }}">
-      <div style="position:relative;width:100%;max-width:330px;background:#fff;color:#4F3A3E;border-radius:22px;padding:18px 18px 16px;box-sizing:border-box;box-shadow:0 16px 36px rgba(120,10,30,.25);display:flex;flex-direction:column;gap:14px;animation:po-pop .5s cubic-bezier(.2,.9,.3,1.1) both;transform-origin:50% 0">
-        <span style="position:absolute;top:-7px;left:50%;width:14px;height:14px;background:#fff;transform:translateX(-50%) rotate(45deg)"></span>
-        <div style="text-align:center;font-size:16px;font-weight:500;line-height:1.4">Is Tess the type of person you’d see again?</div>
-        <div style="display:flex;gap:10px">
-          <button onClick="{{ answer }}" style="flex:1;height:48px;border:1.5px solid #4F3A3E;border-radius:999px;font-size:15px;font-weight:600;color:#4F3A3E" style-active="background:#F0EAE3">No</button>
-          <button onClick="{{ answer }}" style="flex:1;height:48px;border-radius:999px;font-size:15px;font-weight:600;color:#fff;background:linear-gradient(90deg,#AD1B45,#E83A5C)" style-active="opacity:.85">Yes</button>
-        </div>
-      </div>
-    </sc-if>
-    <sc-if value="{{ bubbleThanks }}" hint-placeholder-val="{{ false }}">
-      <div style="position:relative;background:#fff;color:#4F3A3E;border-radius:22px;padding:16px 22px;box-shadow:0 16px 36px rgba(120,10,30,.25);display:flex;align-items:center;gap:10px;animation:po-pop .5s cubic-bezier(.2,.9,.3,1.1) both;transform-origin:50% 0">
-        <span style="position:absolute;top:-7px;left:50%;width:14px;height:14px;background:#fff;transform:translateX(-50%) rotate(45deg)"></span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="#E60026" style="flex:none"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.740-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
-        <span style="font-size:16px;font-weight:500">We hope to have you back soon!</span>
-      </div>
-    </sc-if>
+  </div>
+  <div style="{{ tabBarStyle }}">
+    <button onClick="{{ tabHomeGo }}" aria-label="Home" style="{{ tbOff }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Home</button>
+    <button onClick="{{ tabApptsGo }}" aria-label="Bookings" style="{{ tbOff }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Bookings</button>
+    <button onClick="{{ tabProfileGo }}" aria-label="Profile" style="{{ tbOff }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>Profile</button>
+    <button onClick="{{ tabMsgsGo }}" aria-label="Messages" style="{{ tbOff }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>Messages</button>
+    <button onClick="{{ tabSafetyGo }}" aria-label="Safety" style="{{ tbOff }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>Safety</button>
   </div>
 </div>
 </sc-if>
@@ -391,6 +401,9 @@ a{color:#fff}a:hover{color:#F3D0D7}
         <label style="display:flex;align-items:center;gap:10px;padding-left:32px"><span style="width:62px;font-size:12px;color:#6b5357;flex:none">Afsender</span><input value="{{ pushTitle }}" onChange="{{ onPushTitle }}" placeholder="PlusOne" style="flex:1;min-width:0;height:38px;border:1px solid #e6dede;border-radius:4px;background:#fff;padding:0 10px;font:inherit;font-size:16px;color:#201f1d"></label>
         <label style="display:flex;align-items:center;gap:10px;padding-left:32px"><span style="width:62px;font-size:12px;color:#6b5357;flex:none">Tekst</span><input value="{{ pushText }}" onChange="{{ onPushText }}" placeholder="Session completed at PlusOne" style="flex:1;min-width:0;height:38px;border:1px solid #e6dede;border-radius:4px;background:#fff;padding:0 10px;font:inherit;font-size:16px;color:#201f1d"></label>
         <label style="display:flex;align-items:center;gap:10px;padding-left:32px"><span style="width:62px;font-size:12px;color:#6b5357;flex:none">Sekunder</span><input value="{{ pushDelay }}" onChange="{{ onPushDelay }}" inputmode="numeric" placeholder="4" style="width:80px;height:38px;border:1px solid #e6dede;border-radius:4px;background:#fff;padding:0 10px;font:inherit;font-size:16px;color:#201f1d"></label>
+        <div style="display:flex;align-items:baseline;gap:14px;margin-top:6px"><span style="font-size:12px;color:#6b5357;padding-left:32px">Låseskærm (tom = rigtig tid/dato)</span></div>
+        <label style="display:flex;align-items:center;gap:10px;padding-left:32px"><span style="width:62px;font-size:12px;color:#6b5357;flex:none">Tid</span><input value="{{ lockTimeIn }}" onChange="{{ onLockTime }}" placeholder="fx 01.47" style="flex:1;min-width:0;height:38px;border:1px solid #e6dede;border-radius:4px;background:#fff;padding:0 10px;font:inherit;font-size:16px;color:#201f1d"></label>
+        <label style="display:flex;align-items:center;gap:10px;padding-left:32px"><span style="width:62px;font-size:12px;color:#6b5357;flex:none">Dato</span><input value="{{ lockDateIn }}" onChange="{{ onLockDate }}" placeholder="fx lørdag 14. november" style="flex:1;min-width:0;height:38px;border:1px solid #e6dede;border-radius:4px;background:#fff;padding:0 10px;font:inherit;font-size:16px;color:#201f1d"></label>
         <div style="display:flex;gap:8px;padding-left:32px">
           <button onClick="{{ pushLock }}" style="flex:1;height:40px;border:1px solid #AD1B45;border-radius:4px;color:#AD1B45;font-size:12px;letter-spacing:.12em;text-transform:uppercase">Låseskærm</button>
           <button onClick="{{ pushBanner }}" style="flex:1;height:40px;border:1px solid #AD1B45;border-radius:4px;color:#AD1B45;font-size:12px;letter-spacing:.12em;text-transform:uppercase">Banner i appen</button>
@@ -449,7 +462,7 @@ a{color:#fff}a:hover{color:#F3D0D7}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;record&quot;,&quot;lock&quot;,&quot;rate&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;splashSeconds&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.5,&quot;max&quot;:8,&quot;step&quot;:0.5,&quot;unit&quot;:&quot;s&quot;,&quot;default&quot;:5,&quot;tsType&quot;:&quot;number&quot;},&quot;notifDelay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:20,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;default&quot;:4,&quot;tsType&quot;:&quot;number&quot;},&quot;sound&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;lockTime&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;01:47&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
-  state = { screen: 'splash', tab: 'home', active: false, showTimer: true, rec: 'idle', recMs: 0, now: Date.now(), starsIn: false, rating: 0, bubble: 0, notif: false, menu: false, zoom: false, zoomPhoto: {}, banner: false, pushTitle: '', pushText: '', pushDelay: '', viz: 5, tstyle: 3, sstyle: 11, sbg: 1, photo: {}, ok: {}, mic: false, elapsedInput: '', info: null, infoIn: {}, msgs: null, newName: '', newTime: '', newText: '' };
+  state = { screen: 'splash', tab: 'home', active: false, showTimer: true, rec: 'idle', recMs: 0, now: Date.now(), starsIn: false, rating: 0, bubble: 0, notif: false, menu: false, zoom: false, zoomPhoto: {}, banner: false, lockTimeIn: '', lockDateIn: '', pushTitle: '', pushText: '', pushDelay: '', rstage: 'ask', viz: 5, tstyle: 3, sstyle: 11, sbg: 1, photo: {}, ok: {}, mic: false, elapsedInput: '', info: null, infoIn: {}, msgs: null, newName: '', newTime: '', newText: '' };
   defaultMsgs = [
     { name: 'PlusOne', time: '14:30', text: 'Your session with Storm starts at 15:00. Remember to record consent.', unread: true },
     { name: 'Storm', time: '13:42', text: 'See you at 3. I’ll be waiting by the entrance.', unread: true },
@@ -684,6 +697,7 @@ class Component extends DCLogic {
     if (ls('plusone-active') === '1') this.setState({ active: true });
     if (ls('plusone-timer') === '0') this.setState({ showTimer: false });
     try { const zp = JSON.parse(ls('plusone-zoom')); if (zp && typeof zp === 'object') this.setState({ zoomPhoto: zp }); } catch (e) {}
+    this.setState({ lockTimeIn: ls('plusone-lock-time') || '', lockDateIn: ls('plusone-lock-date') || '' });
     this.setState({ pushTitle: ls('plusone-push-title') || '', pushText: ls('plusone-push-text') || '', pushDelay: ls('plusone-push-delay') || '' });
     { const q = new URLSearchParams(location.search).get('viz') || ls('plusone-viz'); if (q) this.setState({ viz: Number(q) || 1 }); }
     { const q = new URLSearchParams(location.search).get('bg') || ls('plusone-sbg'); if (q) this.setState({ sbg: Number(q) || 1 }); }
@@ -726,8 +740,7 @@ class Component extends DCLogic {
       this.setState({ notif: false });
       this.later(() => { this.setState({ notif: true }); if (this.props.sound !== false) this.ding(); }, this.pushDelayMs());
     } else if (screen === 'rate') {
-      this.setState({ starsIn: false, rating: 0, bubble: 0 });
-      this.later(() => this.setState({ starsIn: true }), 700);
+      this.setState({ starsIn: false, rating: 0, bubble: 0, rstage: 'ask' });
     }
   }
 
@@ -863,7 +876,6 @@ class Component extends DCLogic {
       label: (i + 1) + ' stars',
       tap: () => {
         this.setState({ rating: i + 1 });
-        if (!s.bubble) { this.clearT(); this.later(() => this.setState({ bubble: 1 }), 900); }
       },
       style: { ...((Number(s.sbg) || 1) === 3 ? { width: 56, height: 56, borderRadius: '50%', background: '#fff', boxShadow: '0 8px 18px rgba(120,10,30,.25)' } : (Number(s.sstyle) || 11) === 4 ? { width: 52, height: 52, margin: '0 3px', borderRadius: '50%', border: '2px solid #fff', boxSizing: 'border-box', background: i < s.rating ? '#fff' : 'rgba(255,255,255,.14)', transitionProperty: 'transform, opacity, background' } : { width: 50, height: 54 }), display: 'flex', alignItems: 'center', justifyContent: 'center', transform: s.starsIn ? 'scale(1)' : 'scale(0.2)', opacity: s.starsIn ? 1 : 0, transition: `transform .55s cubic-bezier(.3,1.7,.5,1) ${i * 110}ms, opacity .3s ${i * 110}ms` },
       ext1: { display: 'none' }, ext2: { display: 'none' }, ext3: { display: 'none' }, ext4: { display: 'none' }, glossStyle: { display: 'none' }, shineStyle: { display: 'none' }, sharpStyle: { display: 'none' }, sharpGloss: { display: 'none' }, sharpLine: { display: 'none' },
@@ -897,15 +909,16 @@ class Component extends DCLogic {
         : { position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: '#E60026' },
       topPadStyle: { height: top, flex: 'none' },
       tabBarStyle: { position: 'absolute', left: 16, right: 16, bottom: `calc(${bot} + 4px)`, zIndex: 20, display: 'flex', alignItems: 'center', height: 66, padding: '0 6px', borderRadius: 999, border: '1px solid rgba(255,255,255,.45)', background: 'rgba(255,255,255,.18)', WebkitBackdropFilter: 'blur(20px) saturate(1.4)', backdropFilter: 'blur(20px) saturate(1.4)', boxShadow: '0 16px 36px rgba(90,0,20,.35), inset 0 1px 0 rgba(255,255,255,.35)', animation: 'po-float-bar 3.2s ease-in-out infinite' },
+      tbOff: tabStyle(false),
       tb: { home: tabStyle(s.tab === 'home'), appts: tabStyle(s.tab === 'appts'), profile: tabStyle(s.tab === 'profile'), msgs: tabStyle(s.tab === 'msgs'), safety: tabStyle(s.tab === 'safety') },
       recFootStyle: { padding: `0 22px ${bot}`, minHeight: 150, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', flex: 'none', paddingTop: 8, boxSizing: 'border-box' },
-      rateBodyStyle: { flex: 1, overflowY: 'auto', padding: `4px 22px ${bot}`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 },
+      rateBodyStyle: { flex: 1, overflowY: 'auto', padding: `0 18px calc(${bot} + 92px)`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 },
       lockBgStyle: wallOk
         ? { position: 'absolute', inset: 0, backgroundImage: `url("${s.photo.wall || 'wallpaper.jpg'}")`, backgroundSize: wallSize, backgroundPosition: 'center', color: '#fff', fontFamily: "-apple-system,'SF Pro Display',system-ui,sans-serif", display: 'flex', flexDirection: 'column', alignItems: 'center' }
         : { position: 'absolute', inset: 0, background: 'radial-gradient(90% 60% at 15% 15%, #6f8cff 0%, rgba(111,140,255,0) 60%), radial-gradient(80% 55% at 95% 45%, #ff9a6b 0%, rgba(255,154,107,0) 60%), radial-gradient(110% 70% at 40% 100%, #1d2f8a 0%, rgba(29,47,138,0) 70%), linear-gradient(180deg, #3b55d9 0%, #6a3fb8 55%, #1b2366 100%)', color: '#fff', fontFamily: "-apple-system,'SF Pro Display',system-ui,sans-serif", display: 'flex', flexDirection: 'column', alignItems: 'center' },
       lockFootStyle: { width: '100%', boxSizing: 'border-box', display: 'flex', justifyContent: 'space-between', padding: `0 51px ${wide ? '56px' : 'calc(env(safe-area-inset-bottom, 0px) + 22px)'}` },
       homeBarStyle: { position: 'absolute', left: '50%', bottom: 8, width: 140, height: 5, marginLeft: -70, borderRadius: 3, background: '#fff' },
-      lockDate: (() => { const dd = new Date(this.state.now); const days = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'], mons = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december']; return `${days[dd.getDay()]} ${dd.getDate()}. ${mons[dd.getMonth()]}`; })(),
+      lockDate: s.lockDateIn.trim() || (() => { const dd = new Date(this.state.now); const days = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'], mons = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december']; return `${days[dd.getDay()]} ${dd.getDate()}. ${mons[dd.getMonth()]}`; })(),
       lockDateStyle: { marginTop: 34, fontSize: 21, fontWeight: 600, letterSpacing: '-.01em', color: 'rgba(170,250,255,.92)', fontFamily: "-apple-system,'SF Pro Display',system-ui,sans-serif" },
       lockClockStyle: { fontSize: 112, fontWeight: 600, lineHeight: 1, letterSpacing: '-.035em', marginTop: 0, color: 'rgba(150,245,255,.9)', fontFamily: "-apple-system,'SF Pro Display','SF Pro Rounded',system-ui,sans-serif", fontVariantNumeric: 'lining-nums', textShadow: '0 0 30px rgba(140,240,255,.15)' },
       sheetStyle: { background: '#ffffff', color: '#201f1d', boxShadow: '0 -10px 40px rgba(0,0,0,.25)', position: 'relative', zIndex: 2, borderRadius: '14px 14px 0 0', padding: `20px 20px ${bot}`, display: 'flex', flexDirection: 'column', maxHeight: '88%', overflowY: 'auto', WebkitOverflowScrolling: 'touch', boxSizing: 'border-box' },
@@ -965,11 +978,14 @@ class Component extends DCLogic {
       saveRec: () => { this.setActive(true); this.go('home'); },
       retake: () => { this.hist = []; this.setState({ rec: 'idle', recMs: 0 }); },
 
-      lockTime: (() => { const dd = new Date(this.state.now); return String(dd.getHours()).padStart(2, '0') + '.' + String(dd.getMinutes()).padStart(2, '0'); })(),
+      lockTime: s.lockTimeIn.trim() || (() => { const dd = new Date(this.state.now); return String(dd.getHours()).padStart(2, '0') + '.' + String(dd.getMinutes()).padStart(2, '0'); })(),
       notifStyle: { width: '100%', boxSizing: 'border-box', padding: '0 10px 26px', transform: s.notif ? 'translateY(0) scale(1)' : 'translateY(40px) scale(.96)', opacity: s.notif ? 1 : 0, transition: 'transform .5s cubic-bezier(.2,.9,.3,1.1), opacity .35s ease' },
       pushTitleV: s.pushTitle.trim() || 'PlusOne',
       pushTextV: s.pushText.trim() || 'Session completed at PlusOne',
       pushTitle: s.pushTitle, pushText: s.pushText, pushDelay: s.pushDelay,
+      lockTimeIn: s.lockTimeIn, lockDateIn: s.lockDateIn,
+      onLockTime: (e) => { this.store('plusone-lock-time', e.target.value); this.setState({ lockTimeIn: e.target.value }); },
+      onLockDate: (e) => { this.store('plusone-lock-date', e.target.value); this.setState({ lockDateIn: e.target.value }); },
       onPushTitle: (e) => { this.store('plusone-push-title', e.target.value); this.setState({ pushTitle: e.target.value }); },
       onPushText: (e) => { this.store('plusone-push-text', e.target.value); this.setState({ pushText: e.target.value }); },
       onPushDelay: (e) => { this.store('plusone-push-delay', e.target.value); this.setState({ pushDelay: e.target.value }); },
@@ -986,7 +1002,9 @@ class Component extends DCLogic {
 
       stars,
       bubbleAsk: s.bubble === 1, bubbleThanks: s.bubble === 2,
-      answer: () => this.setState({ bubble: 2 }),
+      askStage: s.rstage === 'ask' || !s.rstage, thanksStage: s.rstage === 'thanks', rateStage: s.rstage === 'rate',
+      answer: () => { this.clearT(); this.setState({ rstage: 'thanks', starsIn: false }); },
+      doneThanks: () => { this.clearT(); this.setState({ rstage: 'rate', starsIn: false }); this.later(() => this.setState({ starsIn: true }), 350); },
 
       unlock: () => { this.ensureAC(); if (!this.micAsked) { this.micAsked = true; this.getMic(); } },
       logoTap: () => {
