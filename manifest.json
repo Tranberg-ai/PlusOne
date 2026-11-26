@@ -4,8 +4,8 @@
   "start_url": "./PlusOne.dc.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F3D0D7",
-  "theme_color": "#F3D0D7",
+  "background_color": "#E60026",
+  "theme_color": "#E60026",
   "icons": [
     {
       "src": "icon-192.png",
