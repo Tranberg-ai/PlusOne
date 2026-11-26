@@ -842,7 +842,7 @@ class Component extends DCLogic {
   starN(e) { const el = document.elementFromPoint(e.clientX, e.clientY), b = el && el.closest && el.closest('[aria-label$=" stars"]'); return b ? parseInt(b.getAttribute('aria-label'), 10) : 0; }
   starAt(e) { const n = this.starN(e); if (n && n !== this.state.rating) this.starTo(n, 9); }
   starTo(n, speed) {
-    this.fillSpeed = speed || 3.2; this.setState({ rating: n });
+    this.fillSpeed = speed || 5; this.setState({ rating: n });
     if (this.fillRaf) return;
     let last = performance.now();
     const tick = (t) => {
