@@ -52,6 +52,8 @@ a{color:#fff}a:hover{color:#F3D0D7}
 @keyframes po-load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes po-pop{0%{transform:translateY(14px) scale(.6);opacity:0}60%{transform:translateY(-3px) scale(1.04);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
 @keyframes po-float-bar{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes po-shim{0%{background-position:120% 0}100%{background-position:-120% 0}}
+.po-shimmer{background:linear-gradient(100deg,rgba(255,255,255,.55) 30%,#fff 50%,rgba(255,255,255,.55) 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:po-shim 2.6s linear infinite}
 @keyframes po-pump{0%,100%{transform:scale(1)}15%{transform:scale(1.1)}30%{transform:scale(.98)}45%{transform:scale(1.05)}60%{transform:scale(1)}}
 @keyframes po-in{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
 </style>
@@ -231,23 +233,27 @@ a{color:#fff}a:hover{color:#F3D0D7}
 <sc-if value="{{ isLock }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ lockTap }}" style="{{ lockBgStyle }}">
   <div style="{{ topPadStyle }}"></div>
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:14px;opacity:.9"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-  <div style="margin-top:12px;font-size:21px;font-weight:600;opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.15)">Saturday 14 November</div>
-  <div style="font-size:104px;font-weight:600;line-height:1;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:lining-nums tabular-nums;text-shadow:0 2px 16px rgba(0,0,0,.15)">{{ lockTime }}</div>
+  <div style="margin-top:38px;height:24px;display:flex;align-items:center;gap:7px;font-size:17px;font-weight:600;letter-spacing:-.01em">
+    <svg width="14" height="18" viewBox="0 0 14 18" style="flex:none"><path d="M3 7.5V5a4 4 0 0 1 8 0v2.5" fill="none" stroke="#fff" stroke-width="2.2"></path><rect x="0" y="7.5" width="14" height="10.5" rx="2.6" fill="#fff"></rect></svg>
+    <span class="po-shimmer">Skub op for at låse op</span>
+  </div>
+  <div style="{{ lockDateStyle }}">{{ lockDate }}</div>
+  <div style="{{ lockClockStyle }}">{{ lockTime }}</div>
   <div style="flex:1"></div>
   <div style="{{ notifStyle }}">
-    <div onClick="{{ openNotif }}" style="display:flex;gap:11px;align-items:center;padding:13px 14px;border-radius:22px;background:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);cursor:pointer;color:#111">
+    <div onClick="{{ openNotif }}" style="display:flex;gap:12px;align-items:center;padding:13px 15px 14px 13px;border-radius:26px;background:rgba(240,240,245,.55);-webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.5);cursor:pointer;color:#000">
       <img src="logo.png" alt="" style="width:38px;height:38px;border-radius:9px;flex:none;display:block">
-      <div style="flex:1;min-width:0">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:600">PlusOne</span><span style="font-size:13px;opacity:.6">now</span></div>
-        <div style="font-size:15px;line-height:1.3;margin-top:1px">Session completed at PlusOne</div>
+      <div style="flex:1;min-width:0;font-family:-apple-system,'SF Pro Text',system-ui,sans-serif">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:600;letter-spacing:-.01em">{{ pushTitleV }}</span><span style="font-size:13px;color:rgba(0,0,0,.5)">nu</span></div>
+        <div style="font-size:15px;line-height:1.28;margin-top:1px;letter-spacing:-.01em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical">{{ pushTextV }}</div>
       </div>
     </div>
   </div>
   <div style="{{ lockFootStyle }}">
-    <div style="width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.22);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12z"></path><line x1="6" x2="18" y1="6" y2="6"></line></svg></div>
-    <div style="width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.22);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></div>
+    <div style="width:54px;height:54px;border-radius:50%;background:rgba(10,20,45,.38);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center"><svg width="14" height="30" viewBox="0 0 14 30"><path d="M1 0h12v4.2c0 1.6-1.6 2.6-1.6 4.4V27a3 3 0 0 1-3 3H5.6a3 3 0 0 1-3-3V8.6C2.6 6.8 1 5.8 1 4.2z" fill="#fff"></path><rect x="1" y="5.2" width="12" height="1.4" fill="rgba(10,20,45,.55)"></rect><rect x="5.6" y="13" width="2.8" height="6" rx="1.4" fill="rgba(10,20,45,.7)"></rect></svg></div>
+    <div style="width:54px;height:54px;border-radius:50%;background:rgba(10,20,45,.38);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center"><svg width="28" height="22" viewBox="0 0 28 22"><path d="M9.6 1.2A2 2 0 0 1 11.3.2h5.4a2 2 0 0 1 1.7 1l1.3 2.2H24a4 4 0 0 1 4 4V18a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V7.4a4 4 0 0 1 4-4h4.3z" fill="#fff"></path><circle cx="14" cy="12.4" r="5.6" fill="rgba(10,20,45,.85)"></circle><circle cx="14" cy="12.4" r="3.9" fill="#fff"></circle><circle cx="23.2" cy="7.4" r="1.3" fill="rgba(10,20,45,.85)"></circle></svg></div>
   </div>
+  <div style="{{ homeBarStyle }}"></div>
 </div>
 </sc-if>
 
@@ -308,6 +314,17 @@ a{color:#fff}a:hover{color:#F3D0D7}
 
 <div onClick="{{ hotTap }}" style="position:absolute;top:0;right:0;width:70px;height:70px;z-index:40"></div>
 
+<sc-if value="{{ bannerOn }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ tapBanner }}" style="{{ bannerStyle }}">
+    <div style="display:flex;gap:11px;align-items:center;padding:12px 14px;border-radius:22px;background:rgba(245,245,245,.82);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);box-shadow:0 10px 30px rgba(0,0,0,.25);color:#111;cursor:pointer">
+      <img src="logo.png" alt="" style="width:38px;height:38px;border-radius:9px;flex:none;display:block">
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:15px;font-weight:600">{{ pushTitleV }}</span><span style="font-size:13px;opacity:.55">now</span></div>
+        <div style="font-size:15px;line-height:1.3;margin-top:1px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">{{ pushTextV }}</div>
+      </div>
+    </div>
+  </div>
+</sc-if>
 <sc-if value="{{ zoomOpen }}" hint-placeholder-val="{{ false }}">
   <div onPointerDown="{{ zDown }}" onPointerMove="{{ zMove }}" onPointerUp="{{ zUp }}" onPointerCancel="{{ zUp }}" style="position:absolute;inset:0;z-index:60;background:rgba(10,4,6,.95);touch-action:none;overflow:hidden;display:flex;align-items:center;justify-content:center;animation:po-in .2s ease-out both">
     <img ref="{{ zoomImgRef }}" src="{{ zoomSrc }}" alt="Storm" draggable="false" style="max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;will-change:transform;user-select:none;-webkit-user-select:none;pointer-events:none">
@@ -347,6 +364,16 @@ a{color:#fff}a:hover{color:#F3D0D7}
         <span style="font-size:15px;flex:1">Tid i aktiv session</span>
         <input value="{{ elapsedInput }}" onChange="{{ onElapsed }}" inputmode="numeric" placeholder="00:09:57" style="width:96px;height:40px;border:1px solid #e6dede;border-radius:4px;background:#fff;text-align:center;font:inherit;font-size:16px;font-variant-numeric:tabular-nums;color:#201f1d">
         <button onClick="{{ setElapsed }}" style="height:40px;padding:0 14px;border:1px solid #AD1B45;border-radius:4px;color:#AD1B45;font-size:12px;letter-spacing:.14em;text-transform:uppercase">Sæt</button>
+      </div>
+      <div style="padding:12px 4px 10px;border-top:1px solid #e6dede;display:flex;flex-direction:column;gap:8px;color:#201f1d">
+        <div style="display:flex;align-items:baseline;gap:14px"><span style="font-weight:600;font-size:22px;color:#AD1B45;width:18px">◉</span><span style="font-size:15px;flex:1">Push-besked</span></div>
+        <label style="display:flex;align-items:center;gap:10px;padding-left:32px"><span style="width:62px;font-size:12px;color:#6b5357;flex:none">Afsender</span><input value="{{ pushTitle }}" onChange="{{ onPushTitle }}" placeholder="PlusOne" style="flex:1;min-width:0;height:38px;border:1px solid #e6dede;border-radius:4px;background:#fff;padding:0 10px;font:inherit;font-size:16px;color:#201f1d"></label>
+        <label style="display:flex;align-items:center;gap:10px;padding-left:32px"><span style="width:62px;font-size:12px;color:#6b5357;flex:none">Tekst</span><input value="{{ pushText }}" onChange="{{ onPushText }}" placeholder="Session completed at PlusOne" style="flex:1;min-width:0;height:38px;border:1px solid #e6dede;border-radius:4px;background:#fff;padding:0 10px;font:inherit;font-size:16px;color:#201f1d"></label>
+        <label style="display:flex;align-items:center;gap:10px;padding-left:32px"><span style="width:62px;font-size:12px;color:#6b5357;flex:none">Sekunder</span><input value="{{ pushDelay }}" onChange="{{ onPushDelay }}" inputmode="numeric" placeholder="4" style="width:80px;height:38px;border:1px solid #e6dede;border-radius:4px;background:#fff;padding:0 10px;font:inherit;font-size:16px;color:#201f1d"></label>
+        <div style="display:flex;gap:8px;padding-left:32px">
+          <button onClick="{{ pushLock }}" style="flex:1;height:40px;border:1px solid #AD1B45;border-radius:4px;color:#AD1B45;font-size:12px;letter-spacing:.12em;text-transform:uppercase">Låseskærm</button>
+          <button onClick="{{ pushBanner }}" style="flex:1;height:40px;border:1px solid #AD1B45;border-radius:4px;color:#AD1B45;font-size:12px;letter-spacing:.12em;text-transform:uppercase">Banner i appen</button>
+        </div>
       </div>
       <button onClick="{{ cycleTstyle }}" style="display:flex;align-items:baseline;gap:14px;text-align:left;padding:12px 4px;border-top:1px solid #e6dede;min-height:44px;color:#201f1d">
         <span style="font-weight:600;font-size:22px;color:#AD1B45;width:18px">◷</span>
@@ -401,7 +428,7 @@ a{color:#fff}a:hover{color:#F3D0D7}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;record&quot;,&quot;lock&quot;,&quot;rate&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;splashSeconds&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.5,&quot;max&quot;:8,&quot;step&quot;:0.5,&quot;unit&quot;:&quot;s&quot;,&quot;default&quot;:5,&quot;tsType&quot;:&quot;number&quot;},&quot;notifDelay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:20,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;default&quot;:4,&quot;tsType&quot;:&quot;number&quot;},&quot;sound&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;lockTime&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;01:47&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
-  state = { screen: 'splash', tab: 'home', active: false, showTimer: true, rec: 'idle', recMs: 0, now: Date.now(), starsIn: false, rating: 0, bubble: 0, notif: false, menu: false, zoom: false, viz: 5, tstyle: 3, photo: {}, ok: {}, mic: false, elapsedInput: '', info: null, infoIn: {}, msgs: null, newName: '', newTime: '', newText: '' };
+  state = { screen: 'splash', tab: 'home', active: false, showTimer: true, rec: 'idle', recMs: 0, now: Date.now(), starsIn: false, rating: 0, bubble: 0, notif: false, menu: false, zoom: false, banner: false, pushTitle: '', pushText: '', pushDelay: '', viz: 5, tstyle: 3, photo: {}, ok: {}, mic: false, elapsedInput: '', info: null, infoIn: {}, msgs: null, newName: '', newTime: '', newText: '' };
   defaultMsgs = [
     { name: 'PlusOne', time: '14:30', text: 'Your session with Storm starts at 15:00. Remember to record consent.', unread: true },
     { name: 'Storm', time: '13:42', text: 'See you at 3. I’ll be waiting by the entrance.', unread: true },
@@ -636,6 +663,7 @@ class Component extends DCLogic {
     if (st) this.sessionStart = st;
     if (ls('plusone-active') === '1') this.setState({ active: true });
     if (ls('plusone-timer') === '0') this.setState({ showTimer: false });
+    this.setState({ pushTitle: ls('plusone-push-title') || '', pushText: ls('plusone-push-text') || '', pushDelay: ls('plusone-push-delay') || '' });
     { const q = new URLSearchParams(location.search).get('viz') || ls('plusone-viz'); if (q) this.setState({ viz: Number(q) || 1 }); }
     { const q = new URLSearchParams(location.search).get('ur') || ls('plusone-tstyle'); if (q) this.setState({ tstyle: Number(q) || 3 }); }
     try { const i = JSON.parse(ls('plusone-info')); if (i && typeof i === 'object') this.setState({ info: i }); } catch (e) {}
@@ -653,6 +681,7 @@ class Component extends DCLogic {
   store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   probe(k, src) { const i = new Image(); i.onload = () => this.setState((s) => ({ ok: { ...s.ok, [k]: true } })); i.onerror = () => this.setState((s) => ({ ok: { ...s.ok, [k]: false } })); i.src = src; }
   clearT() { this.timers.forEach(clearTimeout); this.timers = []; }
+  pushDelayMs() { const n = parseFloat(String(this.state.pushDelay).replace(',', '.')); return (isFinite(n) && n >= 0 ? n : (this.props.notifDelay ?? 4)) * 1000; }
   later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
   setActive(on) {
     if (on) { this.sessionStart = Date.now() - this.offset * 1000; this.store('plusone-session-start', String(this.sessionStart)); }
@@ -672,7 +701,7 @@ class Component extends DCLogic {
       this.hist = []; this.setState({ rec: 'idle', recMs: 0 });
     } else if (screen === 'lock') {
       this.setState({ notif: false });
-      this.later(() => { this.setState({ notif: true }); if (this.props.sound !== false) this.ding(); }, (this.props.notifDelay ?? 4) * 1000);
+      this.later(() => { this.setState({ notif: true }); if (this.props.sound !== false) this.ding(); }, this.pushDelayMs());
     } else if (screen === 'rate') {
       this.setState({ starsIn: false, rating: 0, bubble: 0 });
       this.later(() => this.setState({ starsIn: true }), 700);
@@ -829,7 +858,11 @@ class Component extends DCLogic {
       lockBgStyle: wallOk
         ? { position: 'absolute', inset: 0, backgroundImage: `url("${s.photo.wall || 'wallpaper.jpg'}")`, backgroundSize: 'cover', backgroundPosition: 'center', color: '#fff', fontFamily: "-apple-system,'SF Pro Display',system-ui,sans-serif", display: 'flex', flexDirection: 'column', alignItems: 'center' }
         : { position: 'absolute', inset: 0, background: 'radial-gradient(90% 60% at 15% 15%, #6f8cff 0%, rgba(111,140,255,0) 60%), radial-gradient(80% 55% at 95% 45%, #ff9a6b 0%, rgba(255,154,107,0) 60%), radial-gradient(110% 70% at 40% 100%, #1d2f8a 0%, rgba(29,47,138,0) 70%), linear-gradient(180deg, #3b55d9 0%, #6a3fb8 55%, #1b2366 100%)', color: '#fff', fontFamily: "-apple-system,'SF Pro Display',system-ui,sans-serif", display: 'flex', flexDirection: 'column', alignItems: 'center' },
-      lockFootStyle: { width: '100%', boxSizing: 'border-box', display: 'flex', justifyContent: 'space-between', padding: `0 46px ${wide ? '40px' : 'calc(max(env(safe-area-inset-bottom, 0px), 14px) + 22px)'}` },
+      lockFootStyle: { width: '100%', boxSizing: 'border-box', display: 'flex', justifyContent: 'space-between', padding: `0 51px ${wide ? '56px' : 'calc(env(safe-area-inset-bottom, 0px) + 22px)'}` },
+      homeBarStyle: { position: 'absolute', left: '50%', bottom: 8, width: 140, height: 5, marginLeft: -70, borderRadius: 3, background: '#fff' },
+      lockDate: (() => { const dd = new Date(this.state.now); const days = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'], mons = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december']; return `${days[dd.getDay()]} ${dd.getDate()}. ${mons[dd.getMonth()]}`; })(),
+      lockDateStyle: { marginTop: 34, fontSize: 21, fontWeight: 600, letterSpacing: '-.01em', color: 'rgba(170,250,255,.92)', fontFamily: "-apple-system,'SF Pro Display',system-ui,sans-serif" },
+      lockClockStyle: { fontSize: 112, fontWeight: 600, lineHeight: 1, letterSpacing: '-.035em', marginTop: 0, color: 'rgba(150,245,255,.9)', fontFamily: "-apple-system,'SF Pro Display','SF Pro Rounded',system-ui,sans-serif", fontVariantNumeric: 'lining-nums', textShadow: '0 0 30px rgba(140,240,255,.15)' },
       sheetStyle: { background: '#ffffff', color: '#201f1d', boxShadow: '0 -10px 40px rgba(0,0,0,.25)', position: 'relative', zIndex: 2, borderRadius: '14px 14px 0 0', padding: `20px 20px ${bot}`, display: 'flex', flexDirection: 'column', maxHeight: '88%', overflowY: 'auto', WebkitOverflowScrolling: 'touch', boxSizing: 'border-box' },
       statusStyle: { position: 'absolute', top: 0, left: 0, right: 0, height: 54, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 30px 0 46px', boxSizing: 'border-box', color: s.screen === 'lock' ? '#fff' : '#111', fontFamily: "-apple-system,'SF Pro Text',system-ui,sans-serif", zIndex: 30, pointerEvents: 'none' },
       showStatus: wide,
@@ -879,8 +912,22 @@ class Component extends DCLogic {
       saveRec: () => { this.setActive(true); this.go('home'); },
       retake: () => { this.hist = []; this.setState({ rec: 'idle', recMs: 0 }); },
 
-      lockTime: p.lockTime || '01:47',
+      lockTime: (() => { const dd = new Date(this.state.now); return String(dd.getHours()).padStart(2, '0') + '.' + String(dd.getMinutes()).padStart(2, '0'); })(),
       notifStyle: { width: '100%', boxSizing: 'border-box', padding: '0 10px 26px', transform: s.notif ? 'translateY(0) scale(1)' : 'translateY(40px) scale(.96)', opacity: s.notif ? 1 : 0, transition: 'transform .5s cubic-bezier(.2,.9,.3,1.1), opacity .35s ease' },
+      pushTitleV: s.pushTitle.trim() || 'PlusOne',
+      pushTextV: s.pushText.trim() || 'Session completed at PlusOne',
+      pushTitle: s.pushTitle, pushText: s.pushText, pushDelay: s.pushDelay,
+      onPushTitle: (e) => { this.store('plusone-push-title', e.target.value); this.setState({ pushTitle: e.target.value }); },
+      onPushText: (e) => { this.store('plusone-push-text', e.target.value); this.setState({ pushText: e.target.value }); },
+      onPushDelay: (e) => { this.store('plusone-push-delay', e.target.value); this.setState({ pushDelay: e.target.value }); },
+      pushLock: () => this.go('lock'),
+      pushBanner: () => {
+        this.setState({ menu: false, banner: false }); clearTimeout(this.bT1); clearTimeout(this.bT2);
+        this.bT1 = setTimeout(() => { this.setState({ banner: true }); if (p.sound !== false) this.ding(); this.bT2 = setTimeout(() => this.setState({ banner: false }), 6000); }, this.pushDelayMs());
+      },
+      bannerOn: true,
+      bannerStyle: { position: 'absolute', left: 8, right: 8, top: 'calc(env(safe-area-inset-top, 0px) + 8px)', zIndex: 70, transform: s.banner ? 'translateY(0)' : 'translateY(-140%)', opacity: s.banner ? 1 : 0, transition: 'transform .45s cubic-bezier(.2,.9,.3,1.1), opacity .3s', pointerEvents: s.banner ? 'auto' : 'none' },
+      tapBanner: () => { clearTimeout(this.bT2); this.setState({ banner: false }); this.go('rate'); },
       openNotif: (e) => { e.stopPropagation(); if (s.notif) this.go('rate'); },
       lockTap: () => { if (!s.notif) { this.clearT(); this.setState({ notif: true }); if (p.sound !== false) this.ding(); } },
 
