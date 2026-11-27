@@ -67,6 +67,17 @@ a{color:#fff}a:hover{color:#F3D0D7}
 @keyframes po-float-bar{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes po-shim{0%{background-position:120% 0}100%{background-position:-120% 0}}
 .po-shimmer{background:linear-gradient(100deg,rgba(255,255,255,.55) 30%,#fff 50%,rgba(255,255,255,.55) 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:po-shim 2.6s linear infinite}
+body[data-card="light"] .po-card{background:rgba(255,255,255,.2)!important}
+body[data-card="white"] .po-card{background:#fff!important;color:#141414!important}
+body[data-card="white"] .po-card [style*="color: rgb(255, 255, 255)"],body[data-card="white"] .po-card [style*="color: rgba(255, 255, 255"]{color:#141414!important}
+body[data-card="white"] .po-card svg[stroke="#fff"],body[data-card="white"] .po-card svg [stroke="#fff"]{stroke:#141414}
+body[data-card="white"] .po-card svg [fill="#fff"]{fill:#141414}
+body[data-card="white"] .po-card [style*="background: rgb(255, 255, 255)"]{background:#F3EDEE!important}
+body[data-card="white"] .po-card [style*="background: rgba(255, 255, 255, 0.35)"]{background:#E8DFE0!important}
+body[data-card="white"] .po-card [style*="border: 3px solid rgb(255, 255, 255)"]{border-color:#E60026!important}
+body[data-card="white"] .po-card [style*="background: rgba(255, 255, 255, 0.25)"]{background:#E60026!important}
+body[data-card="white"] .po-card [style*="background: rgba(255, 255, 255, 0.25)"] > span{color:#fff!important}
+body[data-card="white"] .po-card [style*="background: rgb(230, 0, 38)"]{color:#fff!important}
 @keyframes po-fade{from{opacity:0}to{opacity:1}}
 @keyframes po-pump{0%,100%{transform:scale(1)}15%{transform:scale(1.1)}30%{transform:scale(.98)}45%{transform:scale(1.05)}60%{transform:scale(1)}}
 @keyframes po-in{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
@@ -77,7 +88,7 @@ a{color:#fff}a:hover{color:#F3D0D7}
 
 <sc-if value="{{ isSplash }}" hint-placeholder-val="{{ true }}">
 <div style="position:absolute;inset:0;background:#E60026;display:flex;flex-direction:column;align-items:center;justify-content:center">
-  <img src="logo-wide.png" alt="PlusOne" onClick="{{ logoTap }}" style="width:300px;height:auto;display:block">
+  <img src="logo-text.svg" alt="PlusOne" onClick="{{ logoTap }}" style="width:146px;height:auto;display:block">
   <div style="{{ splashFootStyle }}">
     <div style="width:180px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden">{{ loadBar }}</div>
   </div>
@@ -88,15 +99,15 @@ a{color:#fff}a:hover{color:#F3D0D7}
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;background:#E60026">
   <div style="{{ topPadStyle }}"></div>
   <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 20px 8px">
-    <img src="logo-wide.png" alt="PlusOne" onClick="{{ logoTap }}" style="height:56px;width:auto;display:block;cursor:pointer">
+    <img src="logo-text.svg" alt="PlusOne" onClick="{{ logoTap }}" style="height:38px;width:auto;display:block;cursor:pointer;margin:9px 0">
     <div style="width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(120,10,30,.22);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E60026" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></div>
   </div>
   <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:110px">
   <sc-if value="{{ tabHome }}" hint-placeholder-val="{{ true }}">
     <div style="padding:0 16px 0;display:flex;flex-direction:column;gap:12px">
-      <div style="background:#E60026;border:5px solid #fff;border-radius:24px;box-shadow:0 18px 40px rgba(140,20,40,.18);padding:16px 16px 18px;display:flex;flex-direction:column;gap:14px">
+      <div class="po-card" style="background:#E60026;border:5px solid #fff;border-radius:24px;box-shadow:0 18px 40px rgba(140,20,40,.18);padding:16px 16px 18px;display:flex;flex-direction:column;gap:14px">
         <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
-          <div onClick="{{ openZoom }}" style="cursor:zoom-in;position:relative;width:clamp(70px,calc(100vh - 600px),185px);aspect-ratio:1;margin:2px 0 0;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.25);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none">
+          <div onClick="{{ openZoom }}" style="cursor:zoom-in;position:relative;width:clamp(70px,calc(100vh - 600px),185px);height:clamp(70px,calc(100vh - 600px),185px);aspect-ratio:1;margin:2px 0 0;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.25);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none">
         <span style="font-size:64px;font-weight:600;color:#fff">S</span>
         <sc-if value="{{ hasStorm }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="Storm" style="{{ stormStyle }}"></div></sc-if>
       </div>
@@ -138,7 +149,7 @@ a{color:#fff}a:hover{color:#F3D0D7}
         <div style="display:flex;align-items:center;gap:12px;min-width:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4"></path><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"></path></svg><div style="display:flex;flex-direction:column;gap:0;min-width:0"><span style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.92);font-weight:500">Booking</span><span style="font-size:16px;font-weight:600;color:#fff;line-height:1.25">{{ info.book }}</span><span style="font-size:12px;color:rgba(255,255,255,.92);margin-top:2px">{{ info.det }}</span></div></div></div>
       </div>
       <sc-if value="{{ notActive }}" hint-placeholder-val="{{ true }}">
-        <button onClick="{{ goRecord }}" style="height:54px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:#fff;color:#AD1B45;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 12px 28px rgba(120,10,30,.22)" style-active="background:#F3D0D7">Begin session</button>
+        <button onClick="{{ goRecord }}" style="height:54px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:#fff;color:#141414;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 12px 28px rgba(120,10,30,.22)" style-active="background:#F3D0D7">Begin session</button>
       </sc-if>
     </div>
   </sc-if>
@@ -146,7 +157,7 @@ a{color:#fff}a:hover{color:#F3D0D7}
   <sc-if value="{{ tabAppts }}" hint-placeholder-val="{{ false }}">
     <div style="padding:4px 18px 26px;display:flex;flex-direction:column;gap:16px">
       <h1 style="margin:0;font-size:30px;font-weight:700">My appointments</h1>
-      <div style="background:#E60026;border:5px solid #fff;border-radius:24px;box-shadow:0 18px 40px rgba(140,20,40,.18);padding:4px 20px">
+      <div class="po-card" style="background:#E60026;border:5px solid #fff;border-radius:24px;box-shadow:0 18px 40px rgba(140,20,40,.18);padding:4px 20px">
         <div style="display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.3)"><div style="width:52px;height:56px;flex:none;border-radius:14px;background:#fff;color:#AD1B45;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1"><span style="font-size:22px;font-weight:600">14</span><span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:3px">Nov</span></div><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">Storm · Wedding reception</div><div style="font-size:13px;color:rgba(255,255,255,.92);margin-top:3px">15:00 – 01:30 · Copenhagen</div></div></div>
         <div style="display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.3)"><div style="width:52px;height:56px;flex:none;border-radius:14px;background:#fff;color:#AD1B45;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1"><span style="font-size:22px;font-weight:600">15</span><span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:3px">Nov</span></div><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">Dinner</div><div style="font-size:13px;color:rgba(255,255,255,.92);margin-top:3px">19:00 – 23:00 · Frederiksberg</div></div></div>
         <div style="display:flex;gap:16px;align-items:center;padding:16px 0;"><div style="width:52px;height:56px;flex:none;border-radius:14px;background:#fff;color:#AD1B45;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1"><span style="font-size:22px;font-weight:600">18</span><span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:3px">Nov</span></div><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">Gala evening</div><div style="font-size:13px;color:rgba(255,255,255,.92);margin-top:3px">18:30 – 01:00 · Indre By</div></div></div>
@@ -156,8 +167,8 @@ a{color:#fff}a:hover{color:#F3D0D7}
 
   <sc-if value="{{ tabProfile }}" hint-placeholder-val="{{ false }}">
     <div style="padding:4px 18px 26px">
-      <div style="background:#E60026;border:5px solid #fff;border-radius:24px;box-shadow:0 18px 40px rgba(140,20,40,.18);padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:14px">
-        <div style="position:relative;width:clamp(70px,calc(100vh - 600px),185px);aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 12px 30px rgba(120,10,30,.25);background:rgba(255,255,255,.25);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none">
+      <div class="po-card" style="background:#E60026;border:5px solid #fff;border-radius:24px;box-shadow:0 18px 40px rgba(140,20,40,.18);padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:14px">
+        <div style="position:relative;width:clamp(70px,calc(100vh - 600px),185px);height:clamp(70px,calc(100vh - 600px),185px);aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 12px 30px rgba(120,10,30,.25);background:rgba(255,255,255,.25);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none">
         <span style="font-size:64px;font-weight:600;color:#fff">T</span>
         <sc-if value="{{ hasTess }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="Tess" style="{{ tessStyle }}"></div></sc-if>
       </div>
@@ -170,7 +181,7 @@ a{color:#fff}a:hover{color:#F3D0D7}
   <sc-if value="{{ tabMsgs }}" hint-placeholder-val="{{ false }}">
     <div style="padding:4px 18px 26px;display:flex;flex-direction:column;gap:16px">
       <h1 style="margin:0;font-size:30px;font-weight:700">Messages</h1>
-      <div style="background:#E60026;border:5px solid #fff;border-radius:24px;box-shadow:0 18px 40px rgba(140,20,40,.18);padding:4px 18px">
+      <div class="po-card" style="background:#E60026;border:5px solid #fff;border-radius:24px;box-shadow:0 18px 40px rgba(140,20,40,.18);padding:4px 18px">
       <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="4">
         <div style="{{ m.rowStyle }}">
           <div style="{{ m.avStyle }}">{{ m.initial }}</div>
@@ -188,7 +199,7 @@ a{color:#fff}a:hover{color:#F3D0D7}
   <sc-if value="{{ tabSafety }}" hint-placeholder-val="{{ false }}">
     <div style="padding:4px 18px 26px;display:flex;flex-direction:column;gap:16px">
       <h1 style="margin:0;font-size:30px;font-weight:700">Safety</h1>
-      <div style="background:#E60026;border:5px solid #fff;border-radius:24px;box-shadow:0 18px 40px rgba(140,20,40,.18);padding:4px 20px">
+      <div class="po-card" style="background:#E60026;border:5px solid #fff;border-radius:24px;box-shadow:0 18px 40px rgba(140,20,40,.18);padding:4px 20px">
         <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.3)"><span style="font-size:16px;font-weight:500">Share live location</span><span style="width:50px;height:30px;border-radius:15px;background:#fff;position:relative"><span style="position:absolute;right:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#E60026"></span></span></div>
         <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 0"><span style="font-size:16px;font-weight:500">Emergency contact</span><span style="font-size:15px">Maja</span></div>
       </div>
@@ -211,7 +222,7 @@ a{color:#fff}a:hover{color:#F3D0D7}
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;background:radial-gradient(120% 80% at 50% 42%,#FF2A4D 0%,#E60026 45%,#8E0019 100%)">
   <div style="{{ topPadStyle }}"></div>
   <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 20px 14px">
-    <img src="logo-wide.png" alt="PlusOne" onClick="{{ logoTap }}" style="height:46px;width:auto;display:block;cursor:pointer">
+    <img src="logo-text.svg" alt="PlusOne" onClick="{{ logoTap }}" style="height:31px;width:auto;display:block;cursor:pointer;margin:7px 0">
     <div style="width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(120,10,30,.22);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E60026" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></div>
   </div>
   <div style="flex:1;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 18px 6px">
@@ -274,12 +285,12 @@ a{color:#fff}a:hover{color:#F3D0D7}
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;background:#E60026">
   <div style="{{ topPadStyle }}"></div>
   <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 20px 14px">
-    <img src="logo-wide.png" alt="PlusOne" onClick="{{ logoTap }}" style="height:46px;width:auto;display:block;cursor:pointer">
+    <img src="logo-text.svg" alt="PlusOne" onClick="{{ logoTap }}" style="height:31px;width:auto;display:block;cursor:pointer;margin:7px 0">
     <div style="width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(120,10,30,.22);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E60026" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></div>
   </div>
   <div style="{{ rateBodyStyle }}">
-    <div style="background:#E60026;border:5px solid #fff;border-radius:24px;box-shadow:0 18px 40px rgba(140,20,40,.18);width:100%;box-sizing:border-box;padding:16px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:10px">
-      <div style="position:relative;width:clamp(70px,calc(100vh - 600px),185px);aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 12px 30px rgba(120,10,30,.25);background:rgba(255,255,255,.25);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none">
+    <div class="po-card" style="background:#E60026;border:5px solid #fff;border-radius:24px;box-shadow:0 18px 40px rgba(140,20,40,.18);width:100%;box-sizing:border-box;padding:16px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div style="position:relative;width:clamp(70px,calc(100vh - 600px),185px);height:clamp(70px,calc(100vh - 600px),185px);aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 12px 30px rgba(120,10,30,.25);background:rgba(255,255,255,.25);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none">
         <span style="font-size:64px;font-weight:600;color:#fff">T</span>
         <sc-if value="{{ hasTess }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="Tess" style="{{ tessStyle }}"></div></sc-if>
       </div>
@@ -419,6 +430,16 @@ a{color:#fff}a:hover{color:#F3D0D7}
         <span style="font-weight:600;font-size:22px;color:#AD1B45;width:18px">◷</span>
         <span style="font-size:15px">{{ tstyleLabel }}</span>
       </button>
+      <button onClick="{{ cycleCard }}" style="display:flex;align-items:baseline;gap:14px;text-align:left;padding:12px 4px;border-top:1px solid #e6dede;min-height:44px;color:#201f1d">
+        <span style="font-weight:600;font-size:22px;color:#AD1B45;width:18px">▣</span>
+        <span style="font-size:15px">{{ cardLabel }}</span>
+      </button>
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 4px;border-top:1px solid #e6dede;color:#201f1d">
+        <span style="font-weight:600;font-size:22px;color:#AD1B45;width:18px">≋</span>
+        <span style="font-size:15px;flex:none">Lydstreger følsomhed</span>
+        <input type="range" min="0.3" max="3" step="0.1" value="{{ sensVal }}" onChange="{{ onSens }}" style="flex:1;min-width:0;accent-color:#AD1B45;height:28px">
+        <span style="font-size:12px;color:#6b5357;width:30px;text-align:right;font-variant-numeric:tabular-nums">{{ sensLabel }}</span>
+      </div>
       <button onClick="{{ cycleViz }}" style="display:flex;align-items:baseline;gap:14px;text-align:left;padding:12px 4px;border-top:1px solid #e6dede;min-height:44px;color:#201f1d">
         <span style="font-weight:600;font-size:22px;color:#AD1B45;width:18px">≋</span>
         <span style="font-size:15px">{{ vizLabel }}</span>
@@ -458,7 +479,7 @@ a{color:#fff}a:hover{color:#F3D0D7}
 </div>
 <sc-if value="{{ wide }}" hint-placeholder-val="{{ false }}">
   <div style="max-width:260px;display:flex;flex-direction:column;gap:12px;color:#4F3A3E">
-    <img src="logo-wide.png" alt="PlusOne" style="width:140px;height:auto;display:block">
+    <img src="logo-text.svg" alt="PlusOne" style="width:68px;height:auto;display:block">
     <div style="height:1px;background:rgba(79,58,62,.15)"></div>
     <p style="margin:0;font-size:14px;line-height:1.6">Åbn siden i Safari på iPhone, tryk Del → <em>Føj til hjemmeskærm</em>.</p>
     <p style="margin:0;font-size:14px;line-height:1.6">Dobbelttap på logoet for at åbne scenemenuen.</p>
@@ -468,7 +489,7 @@ a{color:#fff}a:hover{color:#F3D0D7}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;record&quot;,&quot;lock&quot;,&quot;rate&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;splashSeconds&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.5,&quot;max&quot;:8,&quot;step&quot;:0.5,&quot;unit&quot;:&quot;s&quot;,&quot;default&quot;:5,&quot;tsType&quot;:&quot;number&quot;},&quot;notifDelay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:20,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;default&quot;:4,&quot;tsType&quot;:&quot;number&quot;},&quot;sound&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;lockTime&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;01:47&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
-  state = { screen: 'splash', tab: 'home', active: false, showTimer: true, rec: 'idle', recMs: 0, now: Date.now(), starsIn: false, rating: 0, fill: 0, bubble: 0, notif: false, menu: false, zoom: false, zoomPhoto: {}, panPhoto: {}, banner: false, lockTimeIn: '', lockDateIn: '', pushTitle: '', pushText: '', pushDelay: '', rstage: 'ask', viz: 5, tstyle: 3, sstyle: 11, sbg: 1, photo: {}, ok: {}, mic: false, elapsedInput: '', info: null, infoIn: {}, msgs: null, newName: '', newTime: '', newText: '' };
+  state = { screen: 'splash', tab: 'home', active: false, showTimer: true, rec: 'idle', recMs: 0, now: Date.now(), starsIn: false, rating: 0, fill: 0, bubble: 0, notif: false, menu: false, zoom: false, zoomPhoto: {}, panPhoto: {}, banner: false, lockTimeIn: '', lockDateIn: '', pushTitle: '', pushText: '', pushDelay: '', rstage: 'ask', sens: 1, card: 'white', viz: 5, tstyle: 3, sstyle: 11, sbg: 1, photo: {}, ok: {}, mic: false, elapsedInput: '', info: null, infoIn: {}, msgs: null, newName: '', newTime: '', newText: '' };
   defaultMsgs = [
     { name: 'PlusOne', time: '14:30', text: 'Your session with Storm starts at 15:00. Remember to record consent.', unread: true },
     { name: 'Storm', time: '13:42', text: 'See you at 3. I’ll be waiting by the entrance.', unread: true },
@@ -707,6 +728,8 @@ class Component extends DCLogic {
     this.setState({ lockTimeIn: ls('plusone-lock-time') || '', lockDateIn: ls('plusone-lock-date') || '' });
     this.setState({ pushTitle: ls('plusone-push-title') || '', pushText: ls('plusone-push-text') || '', pushDelay: ls('plusone-push-delay') || '' });
     { const q = new URLSearchParams(location.search).get('viz') || ls('plusone-viz'); if (q) this.setState({ viz: Number(q) || 1 }); }
+    { const q = new URLSearchParams(location.search).get('kort') || ls('plusone-card'); if (q) this.setState({ card: q }); }
+    { const q = parseFloat(ls('plusone-sens')); if (q > 0) this.setState({ sens: q }); }
     { const q = new URLSearchParams(location.search).get('bg') || ls('plusone-sbg'); if (q) this.setState({ sbg: Number(q) || 1 }); }
     { const q = new URLSearchParams(location.search).get('stjerner') || ls('plusone-sstyle'); if (q) this.setState({ sstyle: Number(q) || 1 }); }
     { const q = new URLSearchParams(location.search).get('ur') || ls('plusone-tstyle'); if (q) this.setState({ tstyle: Number(q) || 3 }); }
@@ -714,7 +737,6 @@ class Component extends DCLogic {
     this.tick = setInterval(() => this.setState({ now: Date.now() }), 500);
     this.onResize = () => this.forceUpdate();
     window.addEventListener('resize', this.onResize);
-    try { navigator.permissions && navigator.permissions.query({ name: 'microphone' }).then((r) => { if (r.state === 'granted') { this.micAsked = true; this.getMic(); } }).catch(() => {}); } catch (e) {}
     this.go('splash');
     this.loop();
   }
@@ -783,16 +805,17 @@ class Component extends DCLogic {
     }).catch(() => {}).finally(() => { this.micReq = null; });
   }
 
+  sens() { const v = Number(this.state.sens); return v > 0 ? v : 1; }
   level(t) {
     if (this.an) {
       this.an.getByteTimeDomainData(this.buf);
       let s = 0; for (let i = 0; i < this.buf.length; i++) { const v = (this.buf[i] - 128) / 128; s += v * v; }
       const rms = Math.sqrt(s / this.buf.length);
-      return Math.min(1, Math.max(0.02, Math.pow(Math.max(0, rms - 0.006) * 30, 0.6)));
+      return Math.min(1, Math.max(0.02, Math.pow(Math.max(0, rms - 0.006) * 30 * this.sens(), 0.6)));
     }
     const env = (Math.sin(t * 1.3) + Math.sin(t * 2.7 + 1)) * 0.25 + 0.5;
     const talking = Math.sin(t * 0.8) + Math.sin(t * 0.33) > -0.6;
-    return Math.max(0.03, talking ? env * (0.25 + 0.75 * Math.random()) : 0.04 * Math.random() + 0.02);
+    return Math.min(1, Math.max(0.03, talking ? env * (0.25 + 0.75 * Math.random()) * Math.pow(this.sens(), 0.6) : 0.04 * Math.random() + 0.02));
   }
 
   loop = () => {
@@ -937,7 +960,7 @@ class Component extends DCLogic {
         ? { position: 'relative', width: 390, height: 844, borderRadius: 52, overflow: 'hidden', background: '#E60026', boxShadow: '0 0 0 11px #1d1a1a, 0 0 0 12px #3a3434, 0 40px 90px rgba(70,30,35,.28)', flex: 'none', zoom: sc }
         : { position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: '#E60026' },
       topPadStyle: { height: top, flex: 'none' },
-      tabBarStyle: { position: 'absolute', left: 16, right: 16, bottom: `calc(${bot} + 4px)`, zIndex: 20, display: 'flex', alignItems: 'center', height: 66, padding: '0 6px', borderRadius: 999, border: '1px solid rgba(255,255,255,.45)', background: 'rgba(255,255,255,.18)', WebkitBackdropFilter: 'blur(20px) saturate(1.4)', backdropFilter: 'blur(20px) saturate(1.4)', boxShadow: '0 16px 36px rgba(90,0,20,.35), inset 0 1px 0 rgba(255,255,255,.35)', animation: 'po-float-bar 3.2s ease-in-out infinite' },
+      tabBarStyle: { position: 'absolute', left: 16, right: 16, bottom: `calc(${bot} + 4px)`, zIndex: 20, display: 'flex', alignItems: 'center', height: 66, padding: '0 6px', borderRadius: 999, border: '1px solid rgba(255,255,255,.45)', background: 'rgba(255,255,255,.18)', WebkitBackdropFilter: 'blur(20px) saturate(1.4)', backdropFilter: 'blur(20px) saturate(1.4)', boxShadow: '0 16px 36px rgba(90,0,20,.35), inset 0 1px 0 rgba(255,255,255,.35)' },
       tbOff: tabStyle(false),
       tb: { home: tabStyle(s.tab === 'home'), appts: tabStyle(s.tab === 'appts'), profile: tabStyle(s.tab === 'profile'), msgs: tabStyle(s.tab === 'msgs'), safety: tabStyle(s.tab === 'safety') },
       recFootStyle: { padding: `0 22px ${bot}`, minHeight: 150, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', flex: 'none', paddingTop: 8, boxSizing: 'border-box' },
@@ -976,6 +999,11 @@ class Component extends DCLogic {
       hasTess: s.ok.tess, tessStyle: this.bgImg('tess'),
 
       waveRef: this.waveRef, orbRef: this.orbRef,
+      _card: (() => { try { document.body.dataset.card = s.card || 'white'; } catch (x) {} return 0; })(),
+      cardLabel: 'Kort-farve: ' + ({ light: 'Lys rød', white: 'Hvid', red: 'Rød' }[s.card || 'white']) + ' (tryk for næste)',
+      cycleCard: () => { const o = ['light', 'white', 'red'], v = o[(o.indexOf(s.card || 'white') + 1) % o.length]; this.store('plusone-card', v); this.setState({ card: v }); },
+      sensVal: this.sens(), sensLabel: this.sens().toFixed(1) + '×',
+      onSens: (e) => { const v = Number(e.target.value) || 1; this.store('plusone-sens', String(v)); this.setState({ sens: v }); },
       starBoxStyle: (() => {
         const v = Number(s.sbg) || 1, base = { display: 'flex', justifyContent: 'center', alignItems: 'center' };
         if (v === 2) return { ...base, background: '#fff', borderRadius: 18, padding: '10px 14px', boxShadow: '0 10px 26px rgba(120,10,30,.25)' };
@@ -1038,7 +1066,7 @@ class Component extends DCLogic {
       starMove: (e) => { const g = this.starPress; if (!g) return; if (!g.moved && Math.abs(e.clientX - g.x) + Math.abs(e.clientY - g.y) > 8) { g.moved = true; } if (g.moved) this.starAt(e); },
       starUp: () => { const g = this.starPress; this.starPress = null; if (g && !g.moved && g.n) this.starTo(g.n); },
 
-      unlock: () => { this.ensureAC(); if (!this.micAsked) { this.micAsked = true; this.getMic(); } },
+      unlock: () => { this.ensureAC(); },
       logoTap: () => {
         const t = Date.now();
         if (t - (this.lastLogo || 0) < 450) { this.lastLogo = 0; this.clearT(); this.setState({ menu: true }); } else this.lastLogo = t;
