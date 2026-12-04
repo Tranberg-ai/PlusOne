@@ -443,7 +443,7 @@ body[data-card="white"] .po-card [style*="background: rgb(230, 0, 38)"]{color:#f
       <div style="display:flex;align-items:center;gap:12px;padding:12px 4px;border-top:1px solid #e6dede;color:#201f1d">
         <span style="font-weight:600;font-size:22px;color:#AD1B45;width:18px">≋</span>
         <span style="font-size:15px;flex:none">Lydstreger følsomhed</span>
-        <input type="range" min="0.3" max="3" step="0.1" value="{{ sensVal }}" onChange="{{ onSens }}" style="flex:1;min-width:0;accent-color:#AD1B45;height:28px">
+        <input type="range" min="1" max="10" step="0.5" value="{{ sensVal }}" onChange="{{ onSens }}" style="flex:1;min-width:0;accent-color:#AD1B45;height:28px">
         <span style="font-size:12px;color:#6b5357;width:30px;text-align:right;font-variant-numeric:tabular-nums">{{ sensLabel }}</span>
       </div>
       <button onClick="{{ cycleViz }}" style="display:flex;align-items:baseline;gap:14px;text-align:left;padding:12px 4px;border-top:1px solid #e6dede;min-height:44px;color:#201f1d">
@@ -849,7 +849,7 @@ class Component extends DCLogic {
   }
 
 
-  sens() { const v = Number(this.state.sens); return v > 0 ? v : 1; }
+  sens() { const v = Number(this.state.sens); return v >= 1 ? Math.min(10, v) : 1; }
   level(t) {
     if (this.an && this.ac && this.ac.state === 'running') {
       this.an.getByteTimeDomainData(this.buf);
@@ -1054,7 +1054,7 @@ class Component extends DCLogic {
         const on = s.micOn === false; this.store('plusone-mic', on ? '1' : '0'); this.setState({ micOn: on });
         if (on) this.getMic(); else { try { this.stream && this.stream.getTracks().forEach((t) => t.stop()); } catch (x) {} this.stream = null; this.an = null; this.setState({ mic: false }); }
       },
-      sensVal: this.sens(), sensLabel: this.sens().toFixed(1) + '×',
+      sensVal: this.sens(), sensLabel: String(Math.round(this.sens() * 2) / 2),
       onSens: (e) => { const v = Number(e.target.value) || 1; this.store('plusone-sens', String(v)); this.setState({ sens: v }); },
       starBoxStyle: (() => {
         const v = Number(s.sbg) || 1, base = { display: 'flex', justifyContent: 'center', alignItems: 'center' };
