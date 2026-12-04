@@ -25,7 +25,7 @@
 <script>
 (function () {
   var hiddenAt = 0, skipUntil = 0;
-  function fresh() { try { var u = new URL(location.href); u.searchParams.set('t', Date.now()); location.replace(u.toString()); } catch (e) { location.reload(); } }
+  function fresh() { try { window.dispatchEvent(new Event('po-relaunch')); } catch (e) { location.reload(); } }
   document.addEventListener('click', function (e) { if (e.target && e.target.type === 'file') skipUntil = Date.now() + 120000; }, true);
   document.addEventListener('change', function (e) { if (e.target && e.target.type === 'file') skipUntil = Date.now() + 3000; }, true);
   document.addEventListener('visibilitychange', function () {
@@ -90,7 +90,7 @@ body[data-card="white"] .po-card [style*="background: rgb(230, 0, 38)"]{color:#f
 
 <sc-if value="{{ isSplash }}" hint-placeholder-val="{{ true }}">
 <div style="position:absolute;inset:0;background:#E60026;display:flex;flex-direction:column;align-items:center;justify-content:center">
-  <img src="logo-text.svg" alt="PlusOne" onClick="{{ logoTap }}" style="width:146px;height:auto;display:block">
+  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC03ODIgMjIwOCAxNzM0Ij48ZyBmaWxsPSIjZmZmIj48ZyB0cmFuc2Zvcm09InNjYWxlKDEsLTEpIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIiBkPSJNODMgMFY3MDBIMzg2UTQ4MCA3MDAgNTQ4LjAgNjY5LjVRNjE2IDYzOSA2NTMuMCA1ODIuMFE2OTAgNTI1IDY5MCA0NDZRNjkwIDM2OCA2NTMuMCAzMTEuMFE2MTYgMjU0IDU0OC4wIDIyMy41UTQ4MCAxOTMgMzg2IDE5M0gyNDVWMFpNMjQ1IDMyNUgzNzdRNDUyIDMyNSA0ODkuMCAzNTcuMFE1MjYgMzg5IDUyNiA0NDZRNTI2IDUwNCA0ODkuMCA1MzYuMFE0NTIgNTY4IDM3NyA1NjhIMjQ1WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcxMiAwKSIgZD0iTTcyIDBWNzQySDIyOFYwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk5MyAwKSIgZD0iTTI5OSAtOFEyMzIgLTggMTc5LjUgMTguMFExMjcgNDQgOTguMCA5Ny41UTY5IDE1MSA2OSAyMzRWNTM4SDIyNVYyNTdRMjI1IDE5MCAyNTMuNSAxNTguNVEyODIgMTI3IDMzNCAxMjdRMzcwIDEyNyAzOTguMCAxNDIuNVE0MjYgMTU4IDQ0Mi4wIDE5MC41UTQ1OCAyMjMgNDU4IDI3MlY1MzhINjE0VjBINDY2VjYzUTQ0NCAzNyA0MTQgMjFRMzYxIC04IDI5OSAtOFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjYwIDApIiBkPSJNMjUzIC04UTE4NCAtOCAxMjAuNSA4LjVRNTcgMjUgMjAgNTBMNzIgMTYyUTEwOSAxMzkgMTU5LjUgMTI0LjVRMjEwIDExMCAyNTkgMTEwUTMxMyAxMTAgMzM1LjUgMTIzLjBRMzU4IDEzNiAzNTggMTU5UTM1OCAxNzggMzQwLjUgMTg3LjVRMzIzIDE5NyAyOTQuMCAyMDIuMFEyNjUgMjA3IDIzMC41IDIxMi4wUTE5NiAyMTcgMTYxLjAgMjI1LjVRMTI2IDIzNCA5Ny4wIDI1MS4wUTY4IDI2OCA1MC41IDI5Ny4wUTMzIDMyNiAzMyAzNzJRMzMgNDIzIDYyLjUgNDYyLjBROTIgNTAxIDE0OC4wIDUyMy41UTIwNCA1NDYgMjgyIDU0NlEzMzcgNTQ2IDM5NC4wIDUzNC4wUTQ1MSA1MjIgNDg5IDQ5OUw0MzcgMzg4UTM5OCA0MTEgMzU4LjUgNDE5LjVRMzE5IDQyOCAyODIgNDI4UTIzMCA0MjggMjA2LjAgNDE0LjBRMTgyIDQwMCAxODIgMzc4UTE4MiAzNTggMTk5LjUgMzQ4LjBRMjE3IDMzOCAyNDYuMCAzMzIuMFEyNzUgMzI2IDMwOS41IDMyMS41UTM0NCAzMTcgMzc5LjAgMzA4LjBRNDE0IDI5OSA0NDIuNSAyODIuNVE0NzEgMjY2IDQ4OS4wIDIzNy41UTUwNyAyMDkgNTA3IDE2M1E1MDcgMTEzIDQ3Ny4wIDc0LjVRNDQ3IDM2IDM5MC41IDE0LjBRMzM0IC04IDI1MyAtOFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA5MDApIHNjYWxlKDEsLTEpIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIiBkPSJNNDIzIC0xMlEzNDAgLTEyIDI2OS41IDE1LjBRMTk5IDQyIDE0Ny41IDkxLjBROTYgMTQwIDY3LjUgMjA2LjBRMzkgMjcyIDM5IDM1MFEzOSA0MjggNjcuNSA0OTQuMFE5NiA1NjAgMTQ4LjAgNjA5LjBRMjAwIDY1OCAyNzAuMCA2ODUuMFEzNDAgNzEyIDQyMiA3MTJRNTA1IDcxMiA1NzQuNSA2ODUuMFE2NDQgNjU4IDY5NS41IDYwOS4wUTc0NyA1NjAgNzc2LjAgNDk0LjVRODA1IDQyOSA4MDUgMzUwUTgwNSAyNzIgNzc2LjAgMjA1LjVRNzQ3IDEzOSA2OTUuNSA5MC41UTY0NCA0MiA1NzQuNSAxNS4wUTUwNSAtMTIgNDIzIC0xMlpNNDIyIDEyNlE0NjkgMTI2IDUwOC41IDE0Mi4wUTU0OCAxNTggNTc4LjAgMTg4LjBRNjA4IDIxOCA2MjQuNSAyNTkuMFE2NDEgMzAwIDY0MSAzNTBRNjQxIDQwMCA2MjQuNSA0NDEuMFE2MDggNDgyIDU3OC41IDUxMi4wUTU0OSA1NDIgNTA5LjAgNTU4LjBRNDY5IDU3NCA0MjIgNTc0UTM3NSA1NzQgMzM1LjUgNTU4LjBRMjk2IDU0MiAyNjYuMCA1MTIuMFEyMzYgNDgyIDIxOS41IDQ0MS4wUTIwMyA0MDAgMjAzIDM1MFEyMDMgMzAxIDIxOS41IDI1OS41UTIzNiAyMTggMjY1LjUgMTg4LjBRMjk1IDE1OCAzMzUuMCAxNDIuMFEzNzUgMTI2IDQyMiAxMjZaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODI0IDApIiBkPSJNNzIgMFY1MzhIMjIxVjQ3NFEyNDQgNTAwIDI3NiA1MTdRMzMwIDU0NiAzOTkgNTQ2UTQ2MyA1NDYgNTEzLjUgNTIwLjVRNTY0IDQ5NSA1OTMuMCA0NDIuNVE2MjIgMzkwIDYyMiAzMDhWMEg0NjZWMjg0UTQ2NiAzNDkgNDM3LjUgMzgwLjBRNDA5IDQxMSAzNTcgNDExUTMyMCA0MTEgMjkwLjUgMzk1LjVRMjYxIDM4MCAyNDQuNSAzNDguMFEyMjggMzE2IDIyOCAyNjZWMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDk1IDApIiBkPSJNMzM5IC04UTI0NyAtOCAxNzcuNSAyOC4wUTEwOCA2NCA3MC4wIDEyNi41UTMyIDE4OSAzMiAyNjlRMzIgMzUwIDY5LjUgNDEyLjVRMTA3IDQ3NSAxNzIuMCA1MTAuNVEyMzcgNTQ2IDMxOSA1NDZRMzk4IDU0NiA0NjEuNSA1MTIuNVE1MjUgNDc5IDU2Mi4wIDQxNi41UTU5OSAzNTQgNTk5IDI2N1E1OTkgMjU4IDU5OC4wIDI0Ni41UTU5NyAyMzUgNTk2IDIyNUgxODlRMTk0IDIwNCAyMDUgMTg2UTIyNCAxNTIgMjU5LjUgMTM0LjVRMjk1IDExNyAzNDMgMTE3UTM4NiAxMTcgNDE4LjUgMTMwLjBRNDUxIDE0MyA0NzggMTY5TDU2MSA3OVE1MjQgMzcgNDY4LjAgMTQuNVE0MTIgLTggMzM5IC04Wk0xODcgMzE2SDQ1MlE0NDggMzQxIDQzNyAzNjJRNDIwIDM5MyAzOTAuMCA0MTAuNVEzNjAgNDI4IDMyMC4wIDQyOC4wUTI4MCA0MjggMjQ5LjUgNDEwLjVRMjE5IDM5MyAyMDIgMzYyUTE5MSAzNDEgMTg3IDMxNloiLz48L2c+PC9nPjwvc3ZnPg==" alt="PlusOne" onClick="{{ logoTap }}" style="width:146px;height:auto;display:block">
   <div style="{{ splashFootStyle }}">
     <div style="width:180px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden">{{ loadBar }}</div>
   </div>
@@ -101,7 +101,7 @@ body[data-card="white"] .po-card [style*="background: rgb(230, 0, 38)"]{color:#f
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;background:#E60026">
   <div style="{{ topPadStyle }}"></div>
   <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 20px 8px">
-    <img src="logo-text.svg" alt="PlusOne" onClick="{{ logoTap }}" style="height:38px;width:auto;display:block;cursor:pointer;margin:9px 0">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC03ODIgMjIwOCAxNzM0Ij48ZyBmaWxsPSIjZmZmIj48ZyB0cmFuc2Zvcm09InNjYWxlKDEsLTEpIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIiBkPSJNODMgMFY3MDBIMzg2UTQ4MCA3MDAgNTQ4LjAgNjY5LjVRNjE2IDYzOSA2NTMuMCA1ODIuMFE2OTAgNTI1IDY5MCA0NDZRNjkwIDM2OCA2NTMuMCAzMTEuMFE2MTYgMjU0IDU0OC4wIDIyMy41UTQ4MCAxOTMgMzg2IDE5M0gyNDVWMFpNMjQ1IDMyNUgzNzdRNDUyIDMyNSA0ODkuMCAzNTcuMFE1MjYgMzg5IDUyNiA0NDZRNTI2IDUwNCA0ODkuMCA1MzYuMFE0NTIgNTY4IDM3NyA1NjhIMjQ1WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcxMiAwKSIgZD0iTTcyIDBWNzQySDIyOFYwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk5MyAwKSIgZD0iTTI5OSAtOFEyMzIgLTggMTc5LjUgMTguMFExMjcgNDQgOTguMCA5Ny41UTY5IDE1MSA2OSAyMzRWNTM4SDIyNVYyNTdRMjI1IDE5MCAyNTMuNSAxNTguNVEyODIgMTI3IDMzNCAxMjdRMzcwIDEyNyAzOTguMCAxNDIuNVE0MjYgMTU4IDQ0Mi4wIDE5MC41UTQ1OCAyMjMgNDU4IDI3MlY1MzhINjE0VjBINDY2VjYzUTQ0NCAzNyA0MTQgMjFRMzYxIC04IDI5OSAtOFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjYwIDApIiBkPSJNMjUzIC04UTE4NCAtOCAxMjAuNSA4LjVRNTcgMjUgMjAgNTBMNzIgMTYyUTEwOSAxMzkgMTU5LjUgMTI0LjVRMjEwIDExMCAyNTkgMTEwUTMxMyAxMTAgMzM1LjUgMTIzLjBRMzU4IDEzNiAzNTggMTU5UTM1OCAxNzggMzQwLjUgMTg3LjVRMzIzIDE5NyAyOTQuMCAyMDIuMFEyNjUgMjA3IDIzMC41IDIxMi4wUTE5NiAyMTcgMTYxLjAgMjI1LjVRMTI2IDIzNCA5Ny4wIDI1MS4wUTY4IDI2OCA1MC41IDI5Ny4wUTMzIDMyNiAzMyAzNzJRMzMgNDIzIDYyLjUgNDYyLjBROTIgNTAxIDE0OC4wIDUyMy41UTIwNCA1NDYgMjgyIDU0NlEzMzcgNTQ2IDM5NC4wIDUzNC4wUTQ1MSA1MjIgNDg5IDQ5OUw0MzcgMzg4UTM5OCA0MTEgMzU4LjUgNDE5LjVRMzE5IDQyOCAyODIgNDI4UTIzMCA0MjggMjA2LjAgNDE0LjBRMTgyIDQwMCAxODIgMzc4UTE4MiAzNTggMTk5LjUgMzQ4LjBRMjE3IDMzOCAyNDYuMCAzMzIuMFEyNzUgMzI2IDMwOS41IDMyMS41UTM0NCAzMTcgMzc5LjAgMzA4LjBRNDE0IDI5OSA0NDIuNSAyODIuNVE0NzEgMjY2IDQ4OS4wIDIzNy41UTUwNyAyMDkgNTA3IDE2M1E1MDcgMTEzIDQ3Ny4wIDc0LjVRNDQ3IDM2IDM5MC41IDE0LjBRMzM0IC04IDI1MyAtOFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA5MDApIHNjYWxlKDEsLTEpIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIiBkPSJNNDIzIC0xMlEzNDAgLTEyIDI2OS41IDE1LjBRMTk5IDQyIDE0Ny41IDkxLjBROTYgMTQwIDY3LjUgMjA2LjBRMzkgMjcyIDM5IDM1MFEzOSA0MjggNjcuNSA0OTQuMFE5NiA1NjAgMTQ4LjAgNjA5LjBRMjAwIDY1OCAyNzAuMCA2ODUuMFEzNDAgNzEyIDQyMiA3MTJRNTA1IDcxMiA1NzQuNSA2ODUuMFE2NDQgNjU4IDY5NS41IDYwOS4wUTc0NyA1NjAgNzc2LjAgNDk0LjVRODA1IDQyOSA4MDUgMzUwUTgwNSAyNzIgNzc2LjAgMjA1LjVRNzQ3IDEzOSA2OTUuNSA5MC41UTY0NCA0MiA1NzQuNSAxNS4wUTUwNSAtMTIgNDIzIC0xMlpNNDIyIDEyNlE0NjkgMTI2IDUwOC41IDE0Mi4wUTU0OCAxNTggNTc4LjAgMTg4LjBRNjA4IDIxOCA2MjQuNSAyNTkuMFE2NDEgMzAwIDY0MSAzNTBRNjQxIDQwMCA2MjQuNSA0NDEuMFE2MDggNDgyIDU3OC41IDUxMi4wUTU0OSA1NDIgNTA5LjAgNTU4LjBRNDY5IDU3NCA0MjIgNTc0UTM3NSA1NzQgMzM1LjUgNTU4LjBRMjk2IDU0MiAyNjYuMCA1MTIuMFEyMzYgNDgyIDIxOS41IDQ0MS4wUTIwMyA0MDAgMjAzIDM1MFEyMDMgMzAxIDIxOS41IDI1OS41UTIzNiAyMTggMjY1LjUgMTg4LjBRMjk1IDE1OCAzMzUuMCAxNDIuMFEzNzUgMTI2IDQyMiAxMjZaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODI0IDApIiBkPSJNNzIgMFY1MzhIMjIxVjQ3NFEyNDQgNTAwIDI3NiA1MTdRMzMwIDU0NiAzOTkgNTQ2UTQ2MyA1NDYgNTEzLjUgNTIwLjVRNTY0IDQ5NSA1OTMuMCA0NDIuNVE2MjIgMzkwIDYyMiAzMDhWMEg0NjZWMjg0UTQ2NiAzNDkgNDM3LjUgMzgwLjBRNDA5IDQxMSAzNTcgNDExUTMyMCA0MTEgMjkwLjUgMzk1LjVRMjYxIDM4MCAyNDQuNSAzNDguMFEyMjggMzE2IDIyOCAyNjZWMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDk1IDApIiBkPSJNMzM5IC04UTI0NyAtOCAxNzcuNSAyOC4wUTEwOCA2NCA3MC4wIDEyNi41UTMyIDE4OSAzMiAyNjlRMzIgMzUwIDY5LjUgNDEyLjVRMTA3IDQ3NSAxNzIuMCA1MTAuNVEyMzcgNTQ2IDMxOSA1NDZRMzk4IDU0NiA0NjEuNSA1MTIuNVE1MjUgNDc5IDU2Mi4wIDQxNi41UTU5OSAzNTQgNTk5IDI2N1E1OTkgMjU4IDU5OC4wIDI0Ni41UTU5NyAyMzUgNTk2IDIyNUgxODlRMTk0IDIwNCAyMDUgMTg2UTIyNCAxNTIgMjU5LjUgMTM0LjVRMjk1IDExNyAzNDMgMTE3UTM4NiAxMTcgNDE4LjUgMTMwLjBRNDUxIDE0MyA0NzggMTY5TDU2MSA3OVE1MjQgMzcgNDY4LjAgMTQuNVE0MTIgLTggMzM5IC04Wk0xODcgMzE2SDQ1MlE0NDggMzQxIDQzNyAzNjJRNDIwIDM5MyAzOTAuMCA0MTAuNVEzNjAgNDI4IDMyMC4wIDQyOC4wUTI4MCA0MjggMjQ5LjUgNDEwLjVRMjE5IDM5MyAyMDIgMzYyUTE5MSAzNDEgMTg3IDMxNloiLz48L2c+PC9nPjwvc3ZnPg==" alt="PlusOne" onClick="{{ logoTap }}" style="height:38px;width:auto;display:block;cursor:pointer;margin:9px 0">
     <div style="width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(120,10,30,.22);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E60026" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></div>
   </div>
   <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:110px">
@@ -224,7 +224,7 @@ body[data-card="white"] .po-card [style*="background: rgb(230, 0, 38)"]{color:#f
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;background:radial-gradient(120% 80% at 50% 42%,#FF2A4D 0%,#E60026 45%,#8E0019 100%)">
   <div style="{{ topPadStyle }}"></div>
   <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 20px 14px">
-    <img src="logo-text.svg" alt="PlusOne" onClick="{{ logoTap }}" style="height:31px;width:auto;display:block;cursor:pointer;margin:7px 0">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC03ODIgMjIwOCAxNzM0Ij48ZyBmaWxsPSIjZmZmIj48ZyB0cmFuc2Zvcm09InNjYWxlKDEsLTEpIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIiBkPSJNODMgMFY3MDBIMzg2UTQ4MCA3MDAgNTQ4LjAgNjY5LjVRNjE2IDYzOSA2NTMuMCA1ODIuMFE2OTAgNTI1IDY5MCA0NDZRNjkwIDM2OCA2NTMuMCAzMTEuMFE2MTYgMjU0IDU0OC4wIDIyMy41UTQ4MCAxOTMgMzg2IDE5M0gyNDVWMFpNMjQ1IDMyNUgzNzdRNDUyIDMyNSA0ODkuMCAzNTcuMFE1MjYgMzg5IDUyNiA0NDZRNTI2IDUwNCA0ODkuMCA1MzYuMFE0NTIgNTY4IDM3NyA1NjhIMjQ1WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcxMiAwKSIgZD0iTTcyIDBWNzQySDIyOFYwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk5MyAwKSIgZD0iTTI5OSAtOFEyMzIgLTggMTc5LjUgMTguMFExMjcgNDQgOTguMCA5Ny41UTY5IDE1MSA2OSAyMzRWNTM4SDIyNVYyNTdRMjI1IDE5MCAyNTMuNSAxNTguNVEyODIgMTI3IDMzNCAxMjdRMzcwIDEyNyAzOTguMCAxNDIuNVE0MjYgMTU4IDQ0Mi4wIDE5MC41UTQ1OCAyMjMgNDU4IDI3MlY1MzhINjE0VjBINDY2VjYzUTQ0NCAzNyA0MTQgMjFRMzYxIC04IDI5OSAtOFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjYwIDApIiBkPSJNMjUzIC04UTE4NCAtOCAxMjAuNSA4LjVRNTcgMjUgMjAgNTBMNzIgMTYyUTEwOSAxMzkgMTU5LjUgMTI0LjVRMjEwIDExMCAyNTkgMTEwUTMxMyAxMTAgMzM1LjUgMTIzLjBRMzU4IDEzNiAzNTggMTU5UTM1OCAxNzggMzQwLjUgMTg3LjVRMzIzIDE5NyAyOTQuMCAyMDIuMFEyNjUgMjA3IDIzMC41IDIxMi4wUTE5NiAyMTcgMTYxLjAgMjI1LjVRMTI2IDIzNCA5Ny4wIDI1MS4wUTY4IDI2OCA1MC41IDI5Ny4wUTMzIDMyNiAzMyAzNzJRMzMgNDIzIDYyLjUgNDYyLjBROTIgNTAxIDE0OC4wIDUyMy41UTIwNCA1NDYgMjgyIDU0NlEzMzcgNTQ2IDM5NC4wIDUzNC4wUTQ1MSA1MjIgNDg5IDQ5OUw0MzcgMzg4UTM5OCA0MTEgMzU4LjUgNDE5LjVRMzE5IDQyOCAyODIgNDI4UTIzMCA0MjggMjA2LjAgNDE0LjBRMTgyIDQwMCAxODIgMzc4UTE4MiAzNTggMTk5LjUgMzQ4LjBRMjE3IDMzOCAyNDYuMCAzMzIuMFEyNzUgMzI2IDMwOS41IDMyMS41UTM0NCAzMTcgMzc5LjAgMzA4LjBRNDE0IDI5OSA0NDIuNSAyODIuNVE0NzEgMjY2IDQ4OS4wIDIzNy41UTUwNyAyMDkgNTA3IDE2M1E1MDcgMTEzIDQ3Ny4wIDc0LjVRNDQ3IDM2IDM5MC41IDE0LjBRMzM0IC04IDI1MyAtOFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA5MDApIHNjYWxlKDEsLTEpIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIiBkPSJNNDIzIC0xMlEzNDAgLTEyIDI2OS41IDE1LjBRMTk5IDQyIDE0Ny41IDkxLjBROTYgMTQwIDY3LjUgMjA2LjBRMzkgMjcyIDM5IDM1MFEzOSA0MjggNjcuNSA0OTQuMFE5NiA1NjAgMTQ4LjAgNjA5LjBRMjAwIDY1OCAyNzAuMCA2ODUuMFEzNDAgNzEyIDQyMiA3MTJRNTA1IDcxMiA1NzQuNSA2ODUuMFE2NDQgNjU4IDY5NS41IDYwOS4wUTc0NyA1NjAgNzc2LjAgNDk0LjVRODA1IDQyOSA4MDUgMzUwUTgwNSAyNzIgNzc2LjAgMjA1LjVRNzQ3IDEzOSA2OTUuNSA5MC41UTY0NCA0MiA1NzQuNSAxNS4wUTUwNSAtMTIgNDIzIC0xMlpNNDIyIDEyNlE0NjkgMTI2IDUwOC41IDE0Mi4wUTU0OCAxNTggNTc4LjAgMTg4LjBRNjA4IDIxOCA2MjQuNSAyNTkuMFE2NDEgMzAwIDY0MSAzNTBRNjQxIDQwMCA2MjQuNSA0NDEuMFE2MDggNDgyIDU3OC41IDUxMi4wUTU0OSA1NDIgNTA5LjAgNTU4LjBRNDY5IDU3NCA0MjIgNTc0UTM3NSA1NzQgMzM1LjUgNTU4LjBRMjk2IDU0MiAyNjYuMCA1MTIuMFEyMzYgNDgyIDIxOS41IDQ0MS4wUTIwMyA0MDAgMjAzIDM1MFEyMDMgMzAxIDIxOS41IDI1OS41UTIzNiAyMTggMjY1LjUgMTg4LjBRMjk1IDE1OCAzMzUuMCAxNDIuMFEzNzUgMTI2IDQyMiAxMjZaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODI0IDApIiBkPSJNNzIgMFY1MzhIMjIxVjQ3NFEyNDQgNTAwIDI3NiA1MTdRMzMwIDU0NiAzOTkgNTQ2UTQ2MyA1NDYgNTEzLjUgNTIwLjVRNTY0IDQ5NSA1OTMuMCA0NDIuNVE2MjIgMzkwIDYyMiAzMDhWMEg0NjZWMjg0UTQ2NiAzNDkgNDM3LjUgMzgwLjBRNDA5IDQxMSAzNTcgNDExUTMyMCA0MTEgMjkwLjUgMzk1LjVRMjYxIDM4MCAyNDQuNSAzNDguMFEyMjggMzE2IDIyOCAyNjZWMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDk1IDApIiBkPSJNMzM5IC04UTI0NyAtOCAxNzcuNSAyOC4wUTEwOCA2NCA3MC4wIDEyNi41UTMyIDE4OSAzMiAyNjlRMzIgMzUwIDY5LjUgNDEyLjVRMTA3IDQ3NSAxNzIuMCA1MTAuNVEyMzcgNTQ2IDMxOSA1NDZRMzk4IDU0NiA0NjEuNSA1MTIuNVE1MjUgNDc5IDU2Mi4wIDQxNi41UTU5OSAzNTQgNTk5IDI2N1E1OTkgMjU4IDU5OC4wIDI0Ni41UTU5NyAyMzUgNTk2IDIyNUgxODlRMTk0IDIwNCAyMDUgMTg2UTIyNCAxNTIgMjU5LjUgMTM0LjVRMjk1IDExNyAzNDMgMTE3UTM4NiAxMTcgNDE4LjUgMTMwLjBRNDUxIDE0MyA0NzggMTY5TDU2MSA3OVE1MjQgMzcgNDY4LjAgMTQuNVE0MTIgLTggMzM5IC04Wk0xODcgMzE2SDQ1MlE0NDggMzQxIDQzNyAzNjJRNDIwIDM5MyAzOTAuMCA0MTAuNVEzNjAgNDI4IDMyMC4wIDQyOC4wUTI4MCA0MjggMjQ5LjUgNDEwLjVRMjE5IDM5MyAyMDIgMzYyUTE5MSAzNDEgMTg3IDMxNloiLz48L2c+PC9nPjwvc3ZnPg==" alt="PlusOne" onClick="{{ logoTap }}" style="height:31px;width:auto;display:block;cursor:pointer;margin:7px 0">
     <div style="width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(120,10,30,.22);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E60026" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></div>
   </div>
   <div style="flex:1;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 18px 6px">
@@ -287,7 +287,7 @@ body[data-card="white"] .po-card [style*="background: rgb(230, 0, 38)"]{color:#f
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;background:#E60026">
   <div style="{{ topPadStyle }}"></div>
   <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 20px 14px">
-    <img src="logo-text.svg" alt="PlusOne" onClick="{{ logoTap }}" style="height:31px;width:auto;display:block;cursor:pointer;margin:7px 0">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC03ODIgMjIwOCAxNzM0Ij48ZyBmaWxsPSIjZmZmIj48ZyB0cmFuc2Zvcm09InNjYWxlKDEsLTEpIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIiBkPSJNODMgMFY3MDBIMzg2UTQ4MCA3MDAgNTQ4LjAgNjY5LjVRNjE2IDYzOSA2NTMuMCA1ODIuMFE2OTAgNTI1IDY5MCA0NDZRNjkwIDM2OCA2NTMuMCAzMTEuMFE2MTYgMjU0IDU0OC4wIDIyMy41UTQ4MCAxOTMgMzg2IDE5M0gyNDVWMFpNMjQ1IDMyNUgzNzdRNDUyIDMyNSA0ODkuMCAzNTcuMFE1MjYgMzg5IDUyNiA0NDZRNTI2IDUwNCA0ODkuMCA1MzYuMFE0NTIgNTY4IDM3NyA1NjhIMjQ1WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcxMiAwKSIgZD0iTTcyIDBWNzQySDIyOFYwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk5MyAwKSIgZD0iTTI5OSAtOFEyMzIgLTggMTc5LjUgMTguMFExMjcgNDQgOTguMCA5Ny41UTY5IDE1MSA2OSAyMzRWNTM4SDIyNVYyNTdRMjI1IDE5MCAyNTMuNSAxNTguNVEyODIgMTI3IDMzNCAxMjdRMzcwIDEyNyAzOTguMCAxNDIuNVE0MjYgMTU4IDQ0Mi4wIDE5MC41UTQ1OCAyMjMgNDU4IDI3MlY1MzhINjE0VjBINDY2VjYzUTQ0NCAzNyA0MTQgMjFRMzYxIC04IDI5OSAtOFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjYwIDApIiBkPSJNMjUzIC04UTE4NCAtOCAxMjAuNSA4LjVRNTcgMjUgMjAgNTBMNzIgMTYyUTEwOSAxMzkgMTU5LjUgMTI0LjVRMjEwIDExMCAyNTkgMTEwUTMxMyAxMTAgMzM1LjUgMTIzLjBRMzU4IDEzNiAzNTggMTU5UTM1OCAxNzggMzQwLjUgMTg3LjVRMzIzIDE5NyAyOTQuMCAyMDIuMFEyNjUgMjA3IDIzMC41IDIxMi4wUTE5NiAyMTcgMTYxLjAgMjI1LjVRMTI2IDIzNCA5Ny4wIDI1MS4wUTY4IDI2OCA1MC41IDI5Ny4wUTMzIDMyNiAzMyAzNzJRMzMgNDIzIDYyLjUgNDYyLjBROTIgNTAxIDE0OC4wIDUyMy41UTIwNCA1NDYgMjgyIDU0NlEzMzcgNTQ2IDM5NC4wIDUzNC4wUTQ1MSA1MjIgNDg5IDQ5OUw0MzcgMzg4UTM5OCA0MTEgMzU4LjUgNDE5LjVRMzE5IDQyOCAyODIgNDI4UTIzMCA0MjggMjA2LjAgNDE0LjBRMTgyIDQwMCAxODIgMzc4UTE4MiAzNTggMTk5LjUgMzQ4LjBRMjE3IDMzOCAyNDYuMCAzMzIuMFEyNzUgMzI2IDMwOS41IDMyMS41UTM0NCAzMTcgMzc5LjAgMzA4LjBRNDE0IDI5OSA0NDIuNSAyODIuNVE0NzEgMjY2IDQ4OS4wIDIzNy41UTUwNyAyMDkgNTA3IDE2M1E1MDcgMTEzIDQ3Ny4wIDc0LjVRNDQ3IDM2IDM5MC41IDE0LjBRMzM0IC04IDI1MyAtOFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA5MDApIHNjYWxlKDEsLTEpIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIiBkPSJNNDIzIC0xMlEzNDAgLTEyIDI2OS41IDE1LjBRMTk5IDQyIDE0Ny41IDkxLjBROTYgMTQwIDY3LjUgMjA2LjBRMzkgMjcyIDM5IDM1MFEzOSA0MjggNjcuNSA0OTQuMFE5NiA1NjAgMTQ4LjAgNjA5LjBRMjAwIDY1OCAyNzAuMCA2ODUuMFEzNDAgNzEyIDQyMiA3MTJRNTA1IDcxMiA1NzQuNSA2ODUuMFE2NDQgNjU4IDY5NS41IDYwOS4wUTc0NyA1NjAgNzc2LjAgNDk0LjVRODA1IDQyOSA4MDUgMzUwUTgwNSAyNzIgNzc2LjAgMjA1LjVRNzQ3IDEzOSA2OTUuNSA5MC41UTY0NCA0MiA1NzQuNSAxNS4wUTUwNSAtMTIgNDIzIC0xMlpNNDIyIDEyNlE0NjkgMTI2IDUwOC41IDE0Mi4wUTU0OCAxNTggNTc4LjAgMTg4LjBRNjA4IDIxOCA2MjQuNSAyNTkuMFE2NDEgMzAwIDY0MSAzNTBRNjQxIDQwMCA2MjQuNSA0NDEuMFE2MDggNDgyIDU3OC41IDUxMi4wUTU0OSA1NDIgNTA5LjAgNTU4LjBRNDY5IDU3NCA0MjIgNTc0UTM3NSA1NzQgMzM1LjUgNTU4LjBRMjk2IDU0MiAyNjYuMCA1MTIuMFEyMzYgNDgyIDIxOS41IDQ0MS4wUTIwMyA0MDAgMjAzIDM1MFEyMDMgMzAxIDIxOS41IDI1OS41UTIzNiAyMTggMjY1LjUgMTg4LjBRMjk1IDE1OCAzMzUuMCAxNDIuMFEzNzUgMTI2IDQyMiAxMjZaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODI0IDApIiBkPSJNNzIgMFY1MzhIMjIxVjQ3NFEyNDQgNTAwIDI3NiA1MTdRMzMwIDU0NiAzOTkgNTQ2UTQ2MyA1NDYgNTEzLjUgNTIwLjVRNTY0IDQ5NSA1OTMuMCA0NDIuNVE2MjIgMzkwIDYyMiAzMDhWMEg0NjZWMjg0UTQ2NiAzNDkgNDM3LjUgMzgwLjBRNDA5IDQxMSAzNTcgNDExUTMyMCA0MTEgMjkwLjUgMzk1LjVRMjYxIDM4MCAyNDQuNSAzNDguMFEyMjggMzE2IDIyOCAyNjZWMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDk1IDApIiBkPSJNMzM5IC04UTI0NyAtOCAxNzcuNSAyOC4wUTEwOCA2NCA3MC4wIDEyNi41UTMyIDE4OSAzMiAyNjlRMzIgMzUwIDY5LjUgNDEyLjVRMTA3IDQ3NSAxNzIuMCA1MTAuNVEyMzcgNTQ2IDMxOSA1NDZRMzk4IDU0NiA0NjEuNSA1MTIuNVE1MjUgNDc5IDU2Mi4wIDQxNi41UTU5OSAzNTQgNTk5IDI2N1E1OTkgMjU4IDU5OC4wIDI0Ni41UTU5NyAyMzUgNTk2IDIyNUgxODlRMTk0IDIwNCAyMDUgMTg2UTIyNCAxNTIgMjU5LjUgMTM0LjVRMjk1IDExNyAzNDMgMTE3UTM4NiAxMTcgNDE4LjUgMTMwLjBRNDUxIDE0MyA0NzggMTY5TDU2MSA3OVE1MjQgMzcgNDY4LjAgMTQuNVE0MTIgLTggMzM5IC04Wk0xODcgMzE2SDQ1MlE0NDggMzQxIDQzNyAzNjJRNDIwIDM5MyAzOTAuMCA0MTAuNVEzNjAgNDI4IDMyMC4wIDQyOC4wUTI4MCA0MjggMjQ5LjUgNDEwLjVRMjE5IDM5MyAyMDIgMzYyUTE5MSAzNDEgMTg3IDMxNloiLz48L2c+PC9nPjwvc3ZnPg==" alt="PlusOne" onClick="{{ logoTap }}" style="height:31px;width:auto;display:block;cursor:pointer;margin:7px 0">
     <div style="width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(120,10,30,.22);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E60026" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></div>
   </div>
   <div style="{{ rateBodyStyle }}">
@@ -432,6 +432,10 @@ body[data-card="white"] .po-card [style*="background: rgb(230, 0, 38)"]{color:#f
         <span style="font-weight:600;font-size:22px;color:#AD1B45;width:18px">◷</span>
         <span style="font-size:15px">{{ tstyleLabel }}</span>
       </button>
+      <button onClick="{{ toggleMic }}" style="display:flex;align-items:baseline;gap:14px;text-align:left;padding:12px 4px;border-top:1px solid #e6dede;min-height:44px;color:#201f1d">
+        <span style="font-weight:600;font-size:22px;color:#AD1B45;width:18px">🎙</span>
+        <span style="font-size:15px">{{ micLabel }}</span>
+      </button>
       <button onClick="{{ cycleCard }}" style="display:flex;align-items:baseline;gap:14px;text-align:left;padding:12px 4px;border-top:1px solid #e6dede;min-height:44px;color:#201f1d">
         <span style="font-weight:600;font-size:22px;color:#AD1B45;width:18px">▣</span>
         <span style="font-size:15px">{{ cardLabel }}</span>
@@ -481,7 +485,7 @@ body[data-card="white"] .po-card [style*="background: rgb(230, 0, 38)"]{color:#f
 </div>
 <sc-if value="{{ wide }}" hint-placeholder-val="{{ false }}">
   <div style="max-width:260px;display:flex;flex-direction:column;gap:12px;color:#4F3A3E">
-    <img src="logo-text.svg" alt="PlusOne" style="width:68px;height:auto;display:block">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC03ODIgMjIwOCAxNzM0Ij48ZyBmaWxsPSIjZmZmIj48ZyB0cmFuc2Zvcm09InNjYWxlKDEsLTEpIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIiBkPSJNODMgMFY3MDBIMzg2UTQ4MCA3MDAgNTQ4LjAgNjY5LjVRNjE2IDYzOSA2NTMuMCA1ODIuMFE2OTAgNTI1IDY5MCA0NDZRNjkwIDM2OCA2NTMuMCAzMTEuMFE2MTYgMjU0IDU0OC4wIDIyMy41UTQ4MCAxOTMgMzg2IDE5M0gyNDVWMFpNMjQ1IDMyNUgzNzdRNDUyIDMyNSA0ODkuMCAzNTcuMFE1MjYgMzg5IDUyNiA0NDZRNTI2IDUwNCA0ODkuMCA1MzYuMFE0NTIgNTY4IDM3NyA1NjhIMjQ1WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcxMiAwKSIgZD0iTTcyIDBWNzQySDIyOFYwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk5MyAwKSIgZD0iTTI5OSAtOFEyMzIgLTggMTc5LjUgMTguMFExMjcgNDQgOTguMCA5Ny41UTY5IDE1MSA2OSAyMzRWNTM4SDIyNVYyNTdRMjI1IDE5MCAyNTMuNSAxNTguNVEyODIgMTI3IDMzNCAxMjdRMzcwIDEyNyAzOTguMCAxNDIuNVE0MjYgMTU4IDQ0Mi4wIDE5MC41UTQ1OCAyMjMgNDU4IDI3MlY1MzhINjE0VjBINDY2VjYzUTQ0NCAzNyA0MTQgMjFRMzYxIC04IDI5OSAtOFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjYwIDApIiBkPSJNMjUzIC04UTE4NCAtOCAxMjAuNSA4LjVRNTcgMjUgMjAgNTBMNzIgMTYyUTEwOSAxMzkgMTU5LjUgMTI0LjVRMjEwIDExMCAyNTkgMTEwUTMxMyAxMTAgMzM1LjUgMTIzLjBRMzU4IDEzNiAzNTggMTU5UTM1OCAxNzggMzQwLjUgMTg3LjVRMzIzIDE5NyAyOTQuMCAyMDIuMFEyNjUgMjA3IDIzMC41IDIxMi4wUTE5NiAyMTcgMTYxLjAgMjI1LjVRMTI2IDIzNCA5Ny4wIDI1MS4wUTY4IDI2OCA1MC41IDI5Ny4wUTMzIDMyNiAzMyAzNzJRMzMgNDIzIDYyLjUgNDYyLjBROTIgNTAxIDE0OC4wIDUyMy41UTIwNCA1NDYgMjgyIDU0NlEzMzcgNTQ2IDM5NC4wIDUzNC4wUTQ1MSA1MjIgNDg5IDQ5OUw0MzcgMzg4UTM5OCA0MTEgMzU4LjUgNDE5LjVRMzE5IDQyOCAyODIgNDI4UTIzMCA0MjggMjA2LjAgNDE0LjBRMTgyIDQwMCAxODIgMzc4UTE4MiAzNTggMTk5LjUgMzQ4LjBRMjE3IDMzOCAyNDYuMCAzMzIuMFEyNzUgMzI2IDMwOS41IDMyMS41UTM0NCAzMTcgMzc5LjAgMzA4LjBRNDE0IDI5OSA0NDIuNSAyODIuNVE0NzEgMjY2IDQ4OS4wIDIzNy41UTUwNyAyMDkgNTA3IDE2M1E1MDcgMTEzIDQ3Ny4wIDc0LjVRNDQ3IDM2IDM5MC41IDE0LjBRMzM0IC04IDI1MyAtOFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA5MDApIHNjYWxlKDEsLTEpIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIiBkPSJNNDIzIC0xMlEzNDAgLTEyIDI2OS41IDE1LjBRMTk5IDQyIDE0Ny41IDkxLjBROTYgMTQwIDY3LjUgMjA2LjBRMzkgMjcyIDM5IDM1MFEzOSA0MjggNjcuNSA0OTQuMFE5NiA1NjAgMTQ4LjAgNjA5LjBRMjAwIDY1OCAyNzAuMCA2ODUuMFEzNDAgNzEyIDQyMiA3MTJRNTA1IDcxMiA1NzQuNSA2ODUuMFE2NDQgNjU4IDY5NS41IDYwOS4wUTc0NyA1NjAgNzc2LjAgNDk0LjVRODA1IDQyOSA4MDUgMzUwUTgwNSAyNzIgNzc2LjAgMjA1LjVRNzQ3IDEzOSA2OTUuNSA5MC41UTY0NCA0MiA1NzQuNSAxNS4wUTUwNSAtMTIgNDIzIC0xMlpNNDIyIDEyNlE0NjkgMTI2IDUwOC41IDE0Mi4wUTU0OCAxNTggNTc4LjAgMTg4LjBRNjA4IDIxOCA2MjQuNSAyNTkuMFE2NDEgMzAwIDY0MSAzNTBRNjQxIDQwMCA2MjQuNSA0NDEuMFE2MDggNDgyIDU3OC41IDUxMi4wUTU0OSA1NDIgNTA5LjAgNTU4LjBRNDY5IDU3NCA0MjIgNTc0UTM3NSA1NzQgMzM1LjUgNTU4LjBRMjk2IDU0MiAyNjYuMCA1MTIuMFEyMzYgNDgyIDIxOS41IDQ0MS4wUTIwMyA0MDAgMjAzIDM1MFEyMDMgMzAxIDIxOS41IDI1OS41UTIzNiAyMTggMjY1LjUgMTg4LjBRMjk1IDE1OCAzMzUuMCAxNDIuMFEzNzUgMTI2IDQyMiAxMjZaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODI0IDApIiBkPSJNNzIgMFY1MzhIMjIxVjQ3NFEyNDQgNTAwIDI3NiA1MTdRMzMwIDU0NiAzOTkgNTQ2UTQ2MyA1NDYgNTEzLjUgNTIwLjVRNTY0IDQ5NSA1OTMuMCA0NDIuNVE2MjIgMzkwIDYyMiAzMDhWMEg0NjZWMjg0UTQ2NiAzNDkgNDM3LjUgMzgwLjBRNDA5IDQxMSAzNTcgNDExUTMyMCA0MTEgMjkwLjUgMzk1LjVRMjYxIDM4MCAyNDQuNSAzNDguMFEyMjggMzE2IDIyOCAyNjZWMFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDk1IDApIiBkPSJNMzM5IC04UTI0NyAtOCAxNzcuNSAyOC4wUTEwOCA2NCA3MC4wIDEyNi41UTMyIDE4OSAzMiAyNjlRMzIgMzUwIDY5LjUgNDEyLjVRMTA3IDQ3NSAxNzIuMCA1MTAuNVEyMzcgNTQ2IDMxOSA1NDZRMzk4IDU0NiA0NjEuNSA1MTIuNVE1MjUgNDc5IDU2Mi4wIDQxNi41UTU5OSAzNTQgNTk5IDI2N1E1OTkgMjU4IDU5OC4wIDI0Ni41UTU5NyAyMzUgNTk2IDIyNUgxODlRMTk0IDIwNCAyMDUgMTg2UTIyNCAxNTIgMjU5LjUgMTM0LjVRMjk1IDExNyAzNDMgMTE3UTM4NiAxMTcgNDE4LjUgMTMwLjBRNDUxIDE0MyA0NzggMTY5TDU2MSA3OVE1MjQgMzcgNDY4LjAgMTQuNVE0MTIgLTggMzM5IC04Wk0xODcgMzE2SDQ1MlE0NDggMzQxIDQzNyAzNjJRNDIwIDM5MyAzOTAuMCA0MTAuNVEzNjAgNDI4IDMyMC4wIDQyOC4wUTI4MCA0MjggMjQ5LjUgNDEwLjVRMjE5IDM5MyAyMDIgMzYyUTE5MSAzNDEgMTg3IDMxNloiLz48L2c+PC9nPjwvc3ZnPg==" alt="PlusOne" style="width:68px;height:auto;display:block">
     <div style="height:1px;background:rgba(79,58,62,.15)"></div>
     <p style="margin:0;font-size:14px;line-height:1.6">Åbn siden i Safari på iPhone, tryk Del → <em>Føj til hjemmeskærm</em>.</p>
     <p style="margin:0;font-size:14px;line-height:1.6">Dobbelttap på logoet for at åbne scenemenuen.</p>
@@ -491,7 +495,7 @@ body[data-card="white"] .po-card [style*="background: rgb(230, 0, 38)"]{color:#f
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;record&quot;,&quot;lock&quot;,&quot;rate&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;splashSeconds&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.5,&quot;max&quot;:8,&quot;step&quot;:0.5,&quot;unit&quot;:&quot;s&quot;,&quot;default&quot;:5,&quot;tsType&quot;:&quot;number&quot;},&quot;notifDelay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:20,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;default&quot;:4,&quot;tsType&quot;:&quot;number&quot;},&quot;sound&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;lockTime&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;01:47&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
-  state = { screen: 'splash', tab: 'home', active: false, showTimer: true, rec: 'idle', recMs: 0, now: Date.now(), starsIn: false, rating: 0, fill: 0, bubble: 0, notif: false, menu: false, zoom: false, zoomPhoto: {}, panPhoto: {}, banner: false, lockTimeIn: '', lockDateIn: '', pushTitle: '', pushText: '', pushDelay: '', rstage: 'ask', sens: 1, card: 'white', viz: 5, tstyle: 3, sstyle: 11, sbg: 1, photo: {}, ok: {}, mic: false, elapsedInput: '', info: null, infoIn: {}, msgs: null, newName: '', newTime: '', newText: '' };
+  state = { screen: 'splash', tab: 'home', active: false, showTimer: true, rec: 'idle', recMs: 0, now: Date.now(), starsIn: false, rating: 0, fill: 0, bubble: 0, notif: false, menu: false, zoom: false, zoomPhoto: {}, panPhoto: {}, banner: false, lockTimeIn: '', lockDateIn: '', pushTitle: '', pushText: '', pushDelay: '', rstage: 'ask', micOn: true, sens: 1, card: 'white', viz: 5, tstyle: 3, sstyle: 11, sbg: 1, photo: {}, ok: {}, mic: false, elapsedInput: '', info: null, infoIn: {}, msgs: null, newName: '', newTime: '', newText: '' };
   defaultMsgs = [
     { name: 'PlusOne', time: '14:30', text: 'Your session with Storm starts at 15:00. Remember to record consent.', unread: true },
     { name: 'Storm', time: '13:42', text: 'See you at 3. I’ll be waiting by the entrance.', unread: true },
@@ -578,9 +582,11 @@ class Component extends DCLogic {
     if (!w || !h) return;
     if (c.width !== w * dpr || c.height !== h * dpr) { c.width = w * dpr; c.height = h * dpr; }
     const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
+    const recNow = this.state.rec === 'recording';
+    if (!recNow && !(this.vizStyle() === 5 && this.hist.length)) return;
     const cx = w / 2, cy = h / 2, L = this.lvl || 0, t = performance.now() / 1000, st = this.vizStyle();
     const glow = (r, a) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); };
-    glow(Math.max(w, h) * 0.55, 0.06 + L * 0.28);
+    if (st !== 5) glow(Math.max(w, h) * 0.55, 0.06 + L * 0.28);
     if (st === 1) { // mirrored equalizer bars
       const N = 25, sp = this.spectrum(N), gap = w / N, bw = gap * 0.56;
       x.fillStyle = '#fff';
@@ -702,10 +708,10 @@ class Component extends DCLogic {
       x.fillStyle = '#fff';
       for (let k = 0; k < hist.length; k++) {
         const px = play - (hist.length - 1 - k) * step - bw; if (px < -step) continue;
-        const bh = Math.max(3, Math.min(1, hist[k] * 1.15) * h * 0.98); this.rr(x, px, cy - bh / 2, bw, bh, bw / 2);
+        const bh = Math.max(2, Math.min(1, hist[k] * 1.15) * h * 0.98); this.rr(x, px, cy - bh / 2, bw, bh, bw / 2);
       }
       if (!hist.length) { x.fillStyle = 'rgba(255,255,255,.35)'; for (let px = play - 10; px > 0; px -= 10) x.fillRect(px, cy - 1, 3, 2); }
-      const lb = Math.max(3, Math.min(1, L * 1.15) * h * 0.98); x.fillStyle = '#fff'; this.rr(x, play - bw / 2, cy - lb / 2, bw, lb, bw / 2);
+      if (recNow) { const lb = Math.max(2, Math.min(1, L * 1.15) * h * 0.98); x.fillStyle = '#fff'; this.rr(x, play - bw / 2, cy - lb / 2, bw, lb, bw / 2); }
     }
   }
   waveRef = (el) => { this.cv = el; if (el) this.draw(); };
@@ -739,6 +745,9 @@ class Component extends DCLogic {
     this.tick = setInterval(() => this.setState({ now: Date.now() }), 500);
     this.onResize = () => this.forceUpdate();
     window.addEventListener('resize', this.onResize);
+    { const m = ls('plusone-mic'); if (m === '0') this.setState({ micOn: false }); else this.later0 = setTimeout(() => this.getMic(), 50); }
+    this.onRelaunch = () => { this.clearT && this.clearT(); this.setState({ menu: false, zoom: false, banner: false }); this.go('splash'); };
+    window.addEventListener('po-relaunch', this.onRelaunch);
     this.go('splash');
     this.loop();
   }
@@ -793,6 +802,7 @@ class Component extends DCLogic {
   }
   micLive() { return !!(this.stream && this.stream.getAudioTracks().some((t) => t.readyState === 'live')); }
   getMic() {
+    if (this.state.micOn === false) return Promise.resolve();
     if (this.an && this.micLive()) return Promise.resolve();
     if (this.micReq) return this.micReq;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve();
@@ -800,7 +810,7 @@ class Component extends DCLogic {
     return this.micReq = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }).then((st) => {
       this.stream = st; this.ensureAC();
       const src = this.ac.createMediaStreamSource(st);
-      this.an = this.ac.createAnalyser(); this.an.fftSize = 1024; this.an.smoothingTimeConstant = 0.55;
+      this.an = this.ac.createAnalyser(); this.an.fftSize = 512; this.an.smoothingTimeConstant = 0;
       src.connect(this.an); this.buf = new Uint8Array(this.an.fftSize);
       this.store('plusone-mic-ok', '1');
       this.setState({ mic: true });
@@ -813,11 +823,12 @@ class Component extends DCLogic {
       this.an.getByteTimeDomainData(this.buf);
       let s = 0; for (let i = 0; i < this.buf.length; i++) { const v = (this.buf[i] - 128) / 128; s += v * v; }
       const rms = Math.sqrt(s / this.buf.length);
-      return Math.min(1, Math.max(0.02, Math.pow(Math.max(0, rms - 0.006) * 30 * this.sens(), 0.6)));
+      const v = Math.max(0, rms - 0.012) * 30 * this.sens();
+      return Math.min(1, Math.pow(v, 0.6));
     }
     const env = (Math.sin(t * 1.3) + Math.sin(t * 2.7 + 1)) * 0.25 + 0.5;
     const talking = Math.sin(t * 0.8) + Math.sin(t * 0.33) > -0.6;
-    return Math.min(1, Math.max(0.03, talking ? env * (0.25 + 0.75 * Math.random()) * Math.pow(this.sens(), 0.6) : 0.04 * Math.random() + 0.02));
+    return Math.min(1, talking ? env * (0.25 + 0.75 * Math.random()) * Math.pow(this.sens(), 0.6) : 0);
   }
 
   loop = () => {
@@ -825,9 +836,9 @@ class Component extends DCLogic {
     if (this.state.screen !== 'record') return;
     const now = performance.now();
     const l = this.level(now / 1000);
-    this.lvl = l > this.lvl ? this.lvl * 0.2 + l * 0.8 : this.lvl * 0.82 + l * 0.18;
+    this.lvl = l;
     if (this.state.rec === 'recording') {
-      if (!this.lastPush || now - this.lastPush > 38) { this.hist.push(this.lvl); this.lastPush = now; if (this.hist.length > 600) this.hist.shift(); }
+      if (!this.lastPush || now - this.lastPush > 30) { this.hist.push(this.lvl); this.lastPush = now; if (this.hist.length > 600) this.hist.shift(); }
       const ms = now - this.recStart;
       if (Math.floor(ms / 100) !== Math.floor(this.state.recMs / 100)) this.setState({ recMs: ms });
     }
@@ -1004,6 +1015,11 @@ class Component extends DCLogic {
       _card: (() => { try { document.body.dataset.card = s.card || 'white'; } catch (x) {} return 0; })(),
       cardLabel: 'Kort-farve: ' + ({ light: 'Lys rød', white: 'Hvid', red: 'Rød' }[s.card || 'white']) + ' (tryk for næste)',
       cycleCard: () => { const o = ['light', 'white', 'red'], v = o[(o.indexOf(s.card || 'white') + 1) % o.length]; this.store('plusone-card', v); this.setState({ card: v }); },
+      micLabel: 'Mikrofon: ' + (s.micOn === false ? 'Fra' : 'Til') + ' (tryk for at skifte)',
+      toggleMic: () => {
+        const on = s.micOn === false; this.store('plusone-mic', on ? '1' : '0'); this.setState({ micOn: on });
+        if (on) this.getMic(); else { try { this.stream && this.stream.getTracks().forEach((t) => t.stop()); } catch (x) {} this.stream = null; this.an = null; this.setState({ mic: false }); }
+      },
       sensVal: this.sens(), sensLabel: this.sens().toFixed(1) + '×',
       onSens: (e) => { const v = Number(e.target.value) || 1; this.store('plusone-sens', String(v)); this.setState({ sens: v }); },
       starBoxStyle: (() => {
@@ -1028,7 +1044,7 @@ class Component extends DCLogic {
       toggleRec: () => {
         if (s.rec === 'idle') {
           this.ensureAC(); this.hist = []; this.lvl = 0; this.recStart = performance.now();
-          this.setState({ rec: 'recording', recMs: 0 }); this.getMic();
+          this.setState({ rec: 'recording', recMs: 0 }); if (this.state.micOn !== false) this.getMic();
         } else if (recording) {
           this.setState({ rec: 'stopped', recMs: performance.now() - this.recStart });
         }
@@ -1068,7 +1084,7 @@ class Component extends DCLogic {
       starMove: (e) => { const g = this.starPress; if (!g) return; if (!g.moved && Math.abs(e.clientX - g.x) + Math.abs(e.clientY - g.y) > 8) { g.moved = true; } if (g.moved) this.starAt(e); },
       starUp: () => { const g = this.starPress; this.starPress = null; if (g && !g.moved && g.n) this.starTo(g.n); },
 
-      unlock: () => { this.ensureAC(); },
+      unlock: () => { this.ensureAC(); if (this.state.micOn !== false && !this.micLive()) this.getMic(); },
       logoTap: () => {
         const t = Date.now();
         if (t - (this.lastLogo || 0) < 450) { this.lastLogo = 0; this.clearT(); this.setState({ menu: true }); } else this.lastLogo = t;
