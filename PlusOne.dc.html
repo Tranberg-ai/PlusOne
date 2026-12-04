@@ -432,9 +432,9 @@ body[data-card="white"] .po-card [style*="background: rgb(230, 0, 38)"]{color:#f
         <span style="font-weight:600;font-size:22px;color:#AD1B45;width:18px">◷</span>
         <span style="font-size:15px">{{ tstyleLabel }}</span>
       </button>
-      <button onClick="{{ toggleMic }}" style="display:flex;align-items:baseline;gap:14px;text-align:left;padding:12px 4px;border-top:1px solid #e6dede;min-height:44px;color:#201f1d">
+      <button onClick="{{ toggleMic }}" style="display:flex;align-items:flex-start;gap:14px;text-align:left;padding:12px 4px;border-top:1px solid #e6dede;min-height:62px;height:auto;flex:none;color:#201f1d">
         <span style="font-weight:600;font-size:22px;color:#AD1B45;width:18px">🎙</span>
-        <span style="font-size:15px">{{ micLabel }}</span>
+        <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px">{{ micToggleLabel }}</span><span style="font-size:11px;color:#8a7276">{{ micStatus }}</span></span>
       </button>
       <button onClick="{{ cycleCard }}" style="display:flex;align-items:baseline;gap:14px;text-align:left;padding:12px 4px;border-top:1px solid #e6dede;min-height:44px;color:#201f1d">
         <span style="font-weight:600;font-size:22px;color:#AD1B45;width:18px">▣</span>
@@ -701,17 +701,21 @@ class Component extends DCLogic {
         const pj = Math.floor(this.peaks[i]); if (pj > 0) { x.fillStyle = 'rgba(255,255,255,.75)'; this.rr(x, i * gx + (gx - sz) / 2, base - (pj + 1) * gy, sz, sz * 0.9, 3); }
       }
     } else { // big scrolling timeline
-      const step = 5, bw = 2.5, play = this.state.rec === 'recording' ? w * 0.72 : w * 0.5;
+      const step = 2.6, bw = 1.6, play = this.state.rec === 'recording' ? w * 0.72 : w * 0.5;
       const hist = this.hist.length ? this.hist : [];
       x.fillStyle = 'rgba(255,255,255,.35)';
       for (let px = play + 10; px < w; px += 10) x.fillRect(px, cy - 1, 3, 2);
       x.fillStyle = '#fff';
+      // smooth flow: slide bars continuously between samples; quiet bars keep a small, slightly uneven height
+      const frac = recNow && this.lastPush ? Math.min(1, (performance.now() - this.lastPush) / 18) : 0;
+      const n0 = (this.histN || hist.length) - hist.length;
+      const minBar = (i) => 4 + 3 * (0.5 + 0.5 * Math.sin(i * 0.45) * Math.cos(i * 0.17));
       for (let k = 0; k < hist.length; k++) {
-        const px = play - (hist.length - 1 - k) * step - bw; if (px < -step) continue;
-        const bh = Math.max(2, Math.min(1, hist[k] * 1.15) * h * 0.98); this.rr(x, px, cy - bh / 2, bw, bh, bw / 2);
+        const px = play - (hist.length - k) * step - frac * step; if (px < -step) continue;
+        const bh = Math.max(minBar(n0 + k), Math.min(1, hist[k]) * h * 0.7); this.rr(x, px - bw / 2, cy - bh / 2, bw, bh, bw / 2);
       }
       if (!hist.length) { x.fillStyle = 'rgba(255,255,255,.35)'; for (let px = play - 10; px > 0; px -= 10) x.fillRect(px, cy - 1, 3, 2); }
-      if (recNow) { const lb = Math.max(2, Math.min(1, L * 1.15) * h * 0.98); x.fillStyle = '#fff'; this.rr(x, play - bw / 2, cy - lb / 2, bw, lb, bw / 2); }
+      if (recNow) { const lb = Math.max(minBar((this.histN || 0) + 1), Math.min(1, L) * h * 0.7); x.fillStyle = '#fff'; this.rr(x, play - bw / 2, cy - lb / 2, bw, lb, bw / 2); }
     }
   }
   waveRef = (el) => { this.cv = el; if (el) this.draw(); };
@@ -821,9 +825,13 @@ class Component extends DCLogic {
   connectMic() {
     if (!this.ac || !this.stream || (this.an && this.anFor === this.ac && this.anStream === this.stream)) return;
     try {
-      const src = this.ac.createMediaStreamSource(this.stream);
+      // Safari only processes audio that flows to the output, so route it through a muted gain node,
+      // and keep references so the nodes are not garbage-collected.
+      this.micSrc = this.ac.createMediaStreamSource(this.stream);
       this.an = this.ac.createAnalyser(); this.an.fftSize = 512; this.an.smoothingTimeConstant = 0;
-      src.connect(this.an); this.buf = new Uint8Array(this.an.fftSize); this.anFor = this.ac; this.anStream = this.stream;
+      this.micMute = this.ac.createGain(); this.micMute.gain.value = 0;
+      this.micSrc.connect(this.an); this.an.connect(this.micMute); this.micMute.connect(this.ac.destination);
+      this.buf = new Uint8Array(this.an.fftSize); this.anFor = this.ac; this.anStream = this.stream;
     } catch (x) { this.an = null; }
   }
   // Called inside a tap: make sure audio is really running (iPhone pauses it when the app goes to the background).
@@ -846,8 +854,8 @@ class Component extends DCLogic {
     if (this.an && this.ac && this.ac.state === 'running') {
       this.an.getByteTimeDomainData(this.buf);
       let s = 0; for (let i = 0; i < this.buf.length; i++) { const v = (this.buf[i] - 128) / 128; s += v * v; }
-      const rms = Math.sqrt(s / this.buf.length);
-      const v = Math.max(0, rms - 0.012) * 30 * this.sens();
+      const rms = Math.sqrt(s / this.buf.length); this.lastRms = rms;
+      const v = Math.max(0, rms - 0.006) * 8 * this.sens();
       return Math.min(1, Math.pow(v, 0.6));
     }
     if (this.state.micOn !== false) return 0;
@@ -861,9 +869,9 @@ class Component extends DCLogic {
     if (this.state.screen !== 'record') return;
     const now = performance.now();
     const l = this.level(now / 1000);
-    this.lvl = l;
+    this.lvl = l > this.lvl ? this.lvl * 0.55 + l * 0.45 : this.lvl * 0.75 + l * 0.25;
     if (this.state.rec === 'recording') {
-      if (!this.lastPush || now - this.lastPush > 30) { this.hist.push(this.lvl); this.lastPush = now; if (this.hist.length > 600) this.hist.shift(); }
+      if (!this.lastPush || now - this.lastPush > 18) { this.hist.push(this.lvl); this.histN = (this.histN || 0) + 1; this.lastPush = now; if (this.hist.length > 600) this.hist.shift(); }
       const ms = now - this.recStart;
       if (Math.floor(ms / 100) !== Math.floor(this.state.recMs / 100)) this.setState({ recMs: ms });
     }
@@ -1040,7 +1048,8 @@ class Component extends DCLogic {
       _card: (() => { try { document.body.dataset.card = s.card || 'white'; } catch (x) {} return 0; })(),
       cardLabel: 'Kort-farve: ' + ({ light: 'Lys rød', white: 'Hvid', red: 'Rød' }[s.card || 'white']) + ' (tryk for næste)',
       cycleCard: () => { const o = ['light', 'white', 'red'], v = o[(o.indexOf(s.card || 'white') + 1) % o.length]; this.store('plusone-card', v); this.setState({ card: v }); },
-      micLabel: 'Mikrofon: ' + (s.micOn === false ? 'Fra' : 'Til') + ' (tryk for at skifte)',
+      micToggleLabel: 'Mikrofon: ' + (s.micOn === false ? 'Fra' : 'Til') + ' (tryk for at skifte)',
+      micStatus: (() => { const tr = this.stream && this.stream.getAudioTracks()[0]; return 'Status: lyd ' + (this.ac ? this.ac.state : 'ikke startet') + ' · mikrofon ' + (tr ? (tr.readyState + (tr.muted ? ' (pauset)' : '')) : 'ikke hentet') + ' · niveau ' + (this.lastRms != null ? this.lastRms.toFixed(3) : '–'); })(),
       toggleMic: () => {
         const on = s.micOn === false; this.store('plusone-mic', on ? '1' : '0'); this.setState({ micOn: on });
         if (on) this.getMic(); else { try { this.stream && this.stream.getTracks().forEach((t) => t.stop()); } catch (x) {} this.stream = null; this.an = null; this.setState({ mic: false }); }
@@ -1068,7 +1077,7 @@ class Component extends DCLogic {
         : { width: 66, height: 66, borderRadius: 33, background: '#fff', transition: 'all .25s ease' },
       toggleRec: () => {
         if (s.rec === 'idle') {
-          this.startAudio(); this.hist = []; this.lvl = 0; this.recStart = performance.now();
+          this.startAudio(); this.hist = []; this.histN = 0; this.lastPush = 0; this.lvl = 0; this.recStart = performance.now();
           this.setState({ rec: 'recording', recMs: 0 });
         } else if (recording) {
           this.setState({ rec: 'stopped', recMs: performance.now() - this.recStart });
