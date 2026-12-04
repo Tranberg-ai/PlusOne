@@ -746,7 +746,7 @@ class Component extends DCLogic {
     this.onResize = () => this.forceUpdate();
     window.addEventListener('resize', this.onResize);
     { const m = ls('plusone-mic'); if (m === '0') this.setState({ micOn: false }); else this.later0 = setTimeout(() => this.getMic(), 50); }
-    this.onRelaunch = () => { this.clearT && this.clearT(); this.setState({ menu: false, zoom: false, banner: false }); this.go('splash'); };
+    this.onRelaunch = () => { this.audioStale = true; this.clearT && this.clearT(); this.setState({ menu: false, zoom: false, banner: false }); this.go('splash'); };
     window.addEventListener('po-relaunch', this.onRelaunch);
     this.go('splash');
     this.loop();
@@ -787,7 +787,7 @@ class Component extends DCLogic {
   ensureAC() {
     try {
       if (!this.ac) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ac = new AC(); }
-      if (this.ac && this.ac.state === 'suspended') this.ac.resume();
+      if (this.ac && this.ac.state !== 'running' && this.ac.state !== 'closed') this.ac.resume();
     } catch (e) {}
   }
   ding() {
@@ -800,32 +800,57 @@ class Component extends DCLogic {
       o.connect(g); g.connect(ac.destination); o.start(t + d); o.stop(t + d + 0.65);
     });
   }
-  micLive() { return !!(this.stream && this.stream.getAudioTracks().some((t) => t.readyState === 'live')); }
+  micLive() { return !!(this.stream && this.stream.getAudioTracks().some((t) => t.readyState === 'live' && !t.muted && t.enabled)); }
+  // Get (or reuse) the microphone stream. Asking for it does not create audio processing; that happens in a tap.
   getMic() {
     if (this.state.micOn === false) return Promise.resolve();
-    if (this.an && this.micLive()) return Promise.resolve();
+    if (this.micLive()) { this.connectMic(); return Promise.resolve(); }
     if (this.micReq) return this.micReq;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve();
-    this.an = null;
+    try { this.stream && this.stream.getTracks().forEach((t) => t.stop()); } catch (x) {}
+    this.stream = null; this.an = null;
     return this.micReq = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }).then((st) => {
-      this.stream = st; this.ensureAC();
-      const src = this.ac.createMediaStreamSource(st);
-      this.an = this.ac.createAnalyser(); this.an.fftSize = 512; this.an.smoothingTimeConstant = 0;
-      src.connect(this.an); this.buf = new Uint8Array(this.an.fftSize);
+      this.stream = st; this.anFor = null;
+      st.getAudioTracks().forEach((t) => { t.onended = () => { this.an = null; }; t.onmute = () => { this.audioStale = true; }; });
+      this.connectMic();
       this.store('plusone-mic-ok', '1');
       this.setState({ mic: true });
     }).catch(() => {}).finally(() => { this.micReq = null; });
   }
+  // Wire the live stream into an analyser on the current (running) audio context.
+  connectMic() {
+    if (!this.ac || !this.stream || (this.an && this.anFor === this.ac && this.anStream === this.stream)) return;
+    try {
+      const src = this.ac.createMediaStreamSource(this.stream);
+      this.an = this.ac.createAnalyser(); this.an.fftSize = 512; this.an.smoothingTimeConstant = 0;
+      src.connect(this.an); this.buf = new Uint8Array(this.an.fftSize); this.anFor = this.ac; this.anStream = this.stream;
+    } catch (x) { this.an = null; }
+  }
+  // Called inside a tap: make sure audio is really running (iPhone pauses it when the app goes to the background).
+  startAudio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    try {
+      if (!this.ac || this.audioStale || this.ac.state === 'closed' || this.ac.state === 'interrupted') {
+        try { this.ac && this.ac.state !== 'closed' && this.ac.close(); } catch (x) {}
+        this.ac = AC ? new AC() : null; this.an = null; this.audioStale = false;
+      }
+      if (this.ac && this.ac.state !== 'running') this.ac.resume();
+    } catch (e) {}
+    if (this.state.micOn === false) return;
+    if (this.micLive()) this.connectMic(); else this.getMic();
+  }
+
 
   sens() { const v = Number(this.state.sens); return v > 0 ? v : 1; }
   level(t) {
-    if (this.an) {
+    if (this.an && this.ac && this.ac.state === 'running') {
       this.an.getByteTimeDomainData(this.buf);
       let s = 0; for (let i = 0; i < this.buf.length; i++) { const v = (this.buf[i] - 128) / 128; s += v * v; }
       const rms = Math.sqrt(s / this.buf.length);
       const v = Math.max(0, rms - 0.012) * 30 * this.sens();
       return Math.min(1, Math.pow(v, 0.6));
     }
+    if (this.state.micOn !== false) return 0;
     const env = (Math.sin(t * 1.3) + Math.sin(t * 2.7 + 1)) * 0.25 + 0.5;
     const talking = Math.sin(t * 0.8) + Math.sin(t * 0.33) > -0.6;
     return Math.min(1, talking ? env * (0.25 + 0.75 * Math.random()) * Math.pow(this.sens(), 0.6) : 0);
@@ -1043,8 +1068,8 @@ class Component extends DCLogic {
         : { width: 66, height: 66, borderRadius: 33, background: '#fff', transition: 'all .25s ease' },
       toggleRec: () => {
         if (s.rec === 'idle') {
-          this.ensureAC(); this.hist = []; this.lvl = 0; this.recStart = performance.now();
-          this.setState({ rec: 'recording', recMs: 0 }); if (this.state.micOn !== false) this.getMic();
+          this.startAudio(); this.hist = []; this.lvl = 0; this.recStart = performance.now();
+          this.setState({ rec: 'recording', recMs: 0 });
         } else if (recording) {
           this.setState({ rec: 'stopped', recMs: performance.now() - this.recStart });
         }
@@ -1084,7 +1109,7 @@ class Component extends DCLogic {
       starMove: (e) => { const g = this.starPress; if (!g) return; if (!g.moved && Math.abs(e.clientX - g.x) + Math.abs(e.clientY - g.y) > 8) { g.moved = true; } if (g.moved) this.starAt(e); },
       starUp: () => { const g = this.starPress; this.starPress = null; if (g && !g.moved && g.n) this.starTo(g.n); },
 
-      unlock: () => { this.ensureAC(); if (this.state.micOn !== false && !this.micLive()) this.getMic(); },
+      unlock: () => { this.startAudio(); },
       logoTap: () => {
         const t = Date.now();
         if (t - (this.lastLogo || 0) < 450) { this.lastLogo = 0; this.clearT(); this.setState({ menu: true }); } else this.lastLogo = t;
@@ -1181,7 +1206,7 @@ class Component extends DCLogic {
         this.setState({ newName: '', newTime: '', newText: '' });
       },
       micLabel: s.mic ? 'Mikrofon er klar' : 'Giv adgang til mikrofon',
-      testMic: () => { this.ensureAC(); this.getMic(); },
+      testMic: () => { this.startAudio(); },
     };
   }
 }
